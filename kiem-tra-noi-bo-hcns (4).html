@@ -839,11 +839,15 @@ const GROUPS = [
     fields: [
       { key: "nhanvien", label: "Nhân viên", type: "text", req: true, col: true },
       { key: "manv", label: "Mã nhân viên", type: "text", col: true },
-      { key: "ngaybatdaulam", label: "Ngày bắt đầu làm", type: "date", col: true },
-      { key: "ngaybaotang", label: "Ngày báo tăng", type: "date" },
+      { key: "ngaybatdaulam", label: "Ngày bắt đầu làm", type: "date" },
+      { key: "ngaybaotang", label: "Ngày báo tăng / Đóng từ", type: "date", col: true },
       { key: "ngaynghi", label: "Ngày nghỉ (nếu có)", type: "date" },
       { key: "ngaybaogiam", label: "Ngày báo giảm (nếu có)", type: "date" },
-      { key: "mucdong", label: "Mức đóng", type: "number" },
+      { key: "mucdong", label: "Mức đóng", type: "number", col: true },
+      { key: "congtynop", label: "Công ty nộp (21,5%)", type: "number" },
+      { key: "nldnop", label: "NLĐ nộp (10,5%)", type: "number" },
+      { key: "tongdong", label: "Tổng cộng (32%)", type: "number" },
+      { key: "kydong", label: "Kỳ đóng Q4/2026", type: "text" },
       { key: "ghichu", label: "Ghi chú", type: "textarea" },
     ],
   },
@@ -872,12 +876,11 @@ const GROUPS = [
   },
   {
     id: "g6",
-    name: "Tài sản/VPP",
-    dashboardGroup: "Tài sản/VPP",
+    name: "Tài sản / CCDC",
+    dashboardGroup: "Tài sản / CCDC",
     weight: 10,
-    checklist: ["Ngân sách VPP", "Danh mục tài sản", "Bàn giao", "Quản lý người sử dụng", "Thu hồi khi nghỉ việc", "Điều chuyển/thanh lý/mất/hỏng có hồ sơ"],
+    checklist: ["Danh mục tài sản", "Bàn giao", "Quản lý người sử dụng", "Thu hồi khi nghỉ việc", "Điều chuyển/thanh lý/mất/hỏng có hồ sơ"],
     controls: mkControls("g6", Object.assign([
-      { content: "Ngân sách VPP", objective: "Chi phí văn phòng phẩm được kiểm soát theo ngân sách", risk: "Chi vượt ngân sách không kiểm soát", docs: "Kế hoạch ngân sách VPP, chứng từ chi", method: "Đối chiếu chi thực tế với ngân sách được duyệt", pass: "Chi trong hạn mức ngân sách hoặc có phê duyệt vượt" },
       { content: "Danh mục tài sản", objective: "Tài sản được ghi nhận đầy đủ trong danh mục quản lý", risk: "Thất thoát tài sản không kiểm soát được", docs: "Danh mục/sổ tài sản", method: "Đối chiếu tài sản thực tế với danh mục quản lý", pass: "Tài sản được cập nhật đầy đủ trong danh mục" },
       { content: "Bàn giao", objective: "Tài sản được bàn giao có biên bản khi cấp phát", risk: "Không xác định được trách nhiệm khi thất thoát/hư hỏng", docs: "Biên bản bàn giao tài sản", method: "Kiểm tra biên bản bàn giao khi cấp phát", pass: "Có biên bản bàn giao ký xác nhận đầy đủ" },
       { content: "Quản lý người sử dụng", objective: "Xác định rõ người/phòng ban đang sử dụng từng tài sản", risk: "Không truy vết được người chịu trách nhiệm sử dụng", docs: "Danh mục tài sản theo người sử dụng", method: "Đối chiếu người sử dụng hiện tại với hồ sơ quản lý", pass: "Thông tin người sử dụng được cập nhật đúng thực tế" },
@@ -885,11 +888,16 @@ const GROUPS = [
       { content: "Điều chuyển/thanh lý/mất/hỏng có hồ sơ", objective: "Mọi biến động tài sản đều có hồ sơ ghi nhận", risk: "Biến động tài sản không rõ nguyên nhân, khó truy trách nhiệm", docs: "Biên bản điều chuyển/thanh lý/mất/hỏng", method: "Kiểm tra hồ sơ cho các trường hợp biến động trong kỳ", pass: "Có hồ sơ đầy đủ cho mọi biến động tài sản" },
     ], { __weight: 10 })),
     fields: [
+      { key: "phanloaips", label: "Phân loại", type: "select", options: ["Hiện đang có (Kiểm kê)", "Phát sinh mua mới", "Thu hồi / Điều chuyển", "Hỏng / Mất / Thanh lý"] },
       { key: "matscode", label: "Mã tài sản", type: "text", col: true },
       { key: "tentaisan", label: "Tên tài sản", type: "text", req: true, col: true },
       { key: "loaitaisan", label: "Loại tài sản", type: "text" },
       { key: "nguoisd", label: "Người sử dụng", type: "text", col: true },
       { key: "phongban", label: "Phòng ban", type: "text" },
+      { key: "donvi", label: "Đơn vị", type: "text" },
+      { key: "soluongso", label: "SL sổ KT", type: "number" },
+      { key: "soluongkk", label: "SL kiểm kê", type: "number", col: true },
+      { key: "giatri", label: "Giá trị (VNĐ)", type: "number" },
       { key: "ngaybangiao", label: "Ngày bàn giao", type: "date" },
       { key: "tinhtrang", label: "Tình trạng", type: "select", options: ["Đang sử dụng", "Hỏng", "Đã thanh lý", "Mất", "Lưu kho"] },
       { key: "nhansudanghi", label: "Nhân sự đã nghỉ", type: "select", options: ["Có", "Không"] },
@@ -1739,6 +1747,7 @@ const NAV_SECTIONS = [
   { title: "CÔNG VIỆC", items: [
     { id: "dashboard", label: "Tổng quan", icon: "grid" },
     { id: "controls", label: "Kiểm tra theo nhóm", icon: "check" },
+    { id: "vpp", label: "Theo dõi VPP", icon: "file" },
   ] },
   { title: "KẾT QUẢ", items: [
     { id: "findings", label: "Vấn đề phát hiện", icon: "alert" },
@@ -1883,6 +1892,7 @@ async function renderApp() {
       case "docrequests": await renderDashboardView(content); break;
       case "controls": await renderControlsView(content); break;
       case "group-detail": await renderGroupDetailView(content); break;
+      case "vpp": await renderVppTrackerView(content); break;
       case "findings": await renderFindingsView(content); break;
       case "followup": STATE.findingTab = "open"; await renderFindingsView(content); break;
       case "report": await renderReportView(content); break;
@@ -1922,6 +1932,710 @@ async function seedPreloadedPayrollIfNeeded(qid) {
   localStorage.setItem("hcns_preloaded_g4_t8_2026", "1");
 }
 
+const PRELOADED_G5A_Q4_2026 = [
+  {"nhanvien":"Nguyễn Đăng Tưởng","manv":"010","ngaybatdaulam":"","ngaybaotang":"2021-07-01","ngaynghi":"","ngaybaogiam":"","mucdong":"6300000","congtynop":"1354500","nldnop":"661500","tongdong":"2016000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Đỗ Khánh Vân","manv":"016","ngaybatdaulam":"","ngaybaotang":"2021-08-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Sỹ Nhàn","manv":"012","ngaybatdaulam":"","ngaybaotang":"2022-01-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Văn Thắng","manv":"015","ngaybatdaulam":"","ngaybaotang":"2022-01-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Huy Trung","manv":"011","ngaybatdaulam":"","ngaybaotang":"2022-08-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Công Đức","manv":"017","ngaybatdaulam":"","ngaybaotang":"2022-03-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Dương Ngọc Tân","manv":"023","ngaybatdaulam":"","ngaybaotang":"2022-10-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Phạm Thị Bích Ngân","manv":"006","ngaybatdaulam":"","ngaybaotang":"2023-07-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Hoa Quốc Việt","manv":"007","ngaybatdaulam":"","ngaybaotang":"2024-03-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Lâm Văn Hoài","manv":"022","ngaybatdaulam":"","ngaybaotang":"2024-07-01","ngaynghi":"","ngaybaogiam":"","mucdong":"6300000","congtynop":"1354500","nldnop":"661500","tongdong":"2016000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Văn Diện","manv":"014","ngaybatdaulam":"","ngaybaotang":"2024-08-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Phan Văn Quang","manv":"004","ngaybatdaulam":"","ngaybaotang":"2024-08-01","ngaynghi":"","ngaybaogiam":"","mucdong":"6300000","congtynop":"1354500","nldnop":"661500","tongdong":"2016000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Phùng Đình Du","manv":"008","ngaybatdaulam":"","ngaybaotang":"2024-11-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Ma Thị Hằng","manv":"029","ngaybatdaulam":"","ngaybaotang":"2024-11-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Vũ Văn Hải","manv":"005","ngaybatdaulam":"","ngaybaotang":"2025-03-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Ngọc Phương","manv":"028","ngaybatdaulam":"","ngaybaotang":"2025-04-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Thế Thanh","manv":"038","ngaybatdaulam":"","ngaybaotang":"2025-06-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Bùi Đăng Bình","manv":"031","ngaybatdaulam":"","ngaybaotang":"2025-06-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (Lưu ý: STT 18 bị khuất lề giữa trang 1-2 trên bản scan T12/2026 nhưng đã tính đủ trong tổng quỹ lương T12 = 172.900.000đ cho 31 LĐ)."},
+  {"nhanvien":"Lê Văn Nam","manv":"041","ngaybatdaulam":"","ngaybaotang":"2025-06-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Văn Mong","manv":"043","ngaybatdaulam":"","ngaybaotang":"2025-07-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Như Vượng","manv":"042","ngaybatdaulam":"","ngaybaotang":"2025-07-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Ngô Thị Thu Trang","manv":"046","ngaybatdaulam":"","ngaybaotang":"2025-10-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Lưu Tuấn Dương","manv":"045","ngaybatdaulam":"","ngaybaotang":"2025-10-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Lê Văn Thứ","manv":"036","ngaybatdaulam":"","ngaybaotang":"2025-10-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Hoàng Thu Hà","manv":"049","ngaybatdaulam":"","ngaybaotang":"2026-01-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Thị Thùy","manv":"051","ngaybatdaulam":"","ngaybaotang":"2026-05-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Phạm Ngọc Thạch","manv":"052","ngaybatdaulam":"","ngaybaotang":"2026-07-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Nguyễn Thị Thu Hương","manv":"053","ngaybatdaulam":"","ngaybaotang":"2026-08-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T10, T11, T12/2026","ghichu":"Đóng đủ Q4/2026 (T10: UNC 00107 ngày 09/10/2026 khớp C12-TS; T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Đào Huy Thông","manv":"","ngaybatdaulam":"","ngaybaotang":"2026-11-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T11, T12/2026","ghichu":"Báo tăng mới từ 01/11/2026 (T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Phạm Thọ Minh Đăng","manv":"","ngaybatdaulam":"","ngaybaotang":"2026-11-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T11, T12/2026","ghichu":"Báo tăng mới từ 01/11/2026 (T11: CK 12/11/2026; T12: lập 16/12/2026)."},
+  {"nhanvien":"Trần Thị Thùy Trang","manv":"","ngaybatdaulam":"","ngaybaotang":"2026-12-01","ngaynghi":"","ngaybaogiam":"","mucdong":"5500000","congtynop":"1182500","nldnop":"577500","tongdong":"1760000","kydong":"T12/2026","ghichu":"Báo tăng mới từ 01/12/2026 (T12: lập 16/12/2026)."}
+];
+async function seedPreloadedBhxhIfNeeded(qid) {
+  if (!qid || localStorage.getItem("hcns_preloaded_g5a_q4_2026")) return;
+  const existing = await dbGetAllByIndex("samples", "quarterId", qid);
+  if (existing.some((s) => s.groupId === "g5a")) {
+    localStorage.setItem("hcns_preloaded_g5a_q4_2026", "1");
+    return;
+  }
+  const now = new Date().toISOString();
+  const items = PRELOADED_G5A_Q4_2026.map((data, i) => ({
+    id: uid("smp"),
+    quarterId: qid,
+    groupId: "g5a",
+    data,
+    checklist: {},
+    evidence: {
+      name: "DS đóng BHXH T10-T11-T12/2026 & C12-TS T09-T10/2026",
+      code: "BHXH-Q4-2026",
+      path: "",
+      note: "T10: 28 LĐ (50.048.000đ, giảm 2 LĐ so với T9, khớp C12-TS UNC 00107 ngày 09/10/2026); T11: 30 LĐ (53.568.000đ, tăng 2 LĐ, CK 12/11/2026); T12: 31 LĐ (55.328.000đ, tăng 1 LĐ, lập 16/12/2026).",
+    },
+    note: "",
+    result: "Chưa kiểm",
+    risk: "",
+    inSample: false,
+    createdAt: new Date(Date.parse(now) + i).toISOString(),
+  }));
+  if (items.length) await dbPutMany("samples", items);
+  const pops = await dbGetAllByIndex("populations", "quarterId", qid);
+  const g5aPop = pops.find((p) => p.groupId === "g5a");
+  if (g5aPop && !g5aPop.totalCases) {
+    g5aPop.totalCases = String(items.length);
+    await dbPut("populations", g5aPop);
+  }
+  localStorage.setItem("hcns_preloaded_g5a_q4_2026", "1");
+}
+
+const PRELOADED_G6_VP_Q4_2026 = [
+  {"matscode":"CCDCCT001","tentaisan":"Bộ máy tính để bàn Dell","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Bộ","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Bộ, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCCT002","tentaisan":"Hộc tủ tài liệu","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Chiếc, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCCT003","tentaisan":"Bàn làm việc","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCCT004","tentaisan":"Bộ Máy tính để bàn Dell","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Bộ","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Bộ, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCCT005","tentaisan":"Bàn làm việc","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCCT006","tentaisan":"Hộc tủ tài liệu","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCMT009","tentaisan":"Ghế xoay văn phòng","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Chiếc, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCMT015","tentaisan":"Máy đo khoảng cách","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCNK1024","tentaisan":"Máy tính xách tay ASUS","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP004","tentaisan":"Bàn họp CM2400H2","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP005","tentaisan":"Ghế họp SL718HM","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"9","soluongkk":"9","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 9, Kiểm kê 9 Chiếc, Tốt 9, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP006","tentaisan":"Ghế Văn phòng (TP dự án)","loaitaisan":"CCDC","nguoisd":"TP dự án","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP008","tentaisan":"Máy tính xách tay HP","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Chiếc, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP011","tentaisan":"Két sắt Việt Tiệp","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP012","tentaisan":"Máy chiếu Epson EB-X06","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP013","tentaisan":"Màn chiếu chân P84TS","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP014","tentaisan":"Quạt cây Mitsubishi có điều khiển","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Cái, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP015","tentaisan":"Cây nước nóng lạnh karofi","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP016","tentaisan":"Hộc tủ tài liệu","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Chiếc, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP017","tentaisan":"Ghế xoay văn phòng","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"4","soluongkk":"4","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 4, Kiểm kê 4 Cái, Tốt 4, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP018","tentaisan":"Bàn làm việc","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"4","soluongkk":"4","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 4, Kiểm kê 4 Chiếc, Tốt 4, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP019","tentaisan":"Tủ tài liệu sắt TU9K7CK phòng kế toán","loaitaisan":"CCDC","nguoisd":"Phòng Kế toán","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP020","tentaisan":"Bàn giám đốc điều hành","loaitaisan":"CCDC","nguoisd":"Nguyễn Văn Thứ","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP021","tentaisan":"Ghế giám đốc SG912+tay ghế","loaitaisan":"CCDC","nguoisd":"Nguyễn Văn Thứ","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP022","tentaisan":"Máy quét canon LITE 300","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP023","tentaisan":"Máy in canon 2900","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP024","tentaisan":"Kệ góc (KT:400 *200*1900mm)","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP025","tentaisan":"Tủ tài liệu gỗ (KT:1200 *450*1900mm)","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP026","tentaisan":"Tủ tài liệu gỗ (KT: 1200*350*1000mm)","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Cái, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP027","tentaisan":"Tủ tài liệu gỗ PKT (KT: 1400*350*1000mm)","loaitaisan":"CCDC","nguoisd":"Phòng Kế toán","phongban":"VPCT","donvi":"Cái","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Cái, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP029","tentaisan":"Kệ góc 530x250x1900mm","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP030","tentaisan":"Máy tính xách tay DELL Inspiron","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP031","tentaisan":"Camera văn phòng công ty","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Hệ thống","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Hệ thống, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP032","tentaisan":"Tủ lạnh Funiki Văn phòng cty","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP033","tentaisan":"Bàn làm việc","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Cái, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP034","tentaisan":"Ghế xoay văn phòng","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Cái, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP035","tentaisan":"Vách ngăn gỗ cao 115cm","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"m2","soluongso":"8.51","soluongkk":"8.51","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 8.51, Kiểm kê 8.51 m2, Tốt 8.51, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP036","tentaisan":"Quạt tản gió","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP037","tentaisan":"Điện thoại Redmi lắp sim hotline của cty","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP038","tentaisan":"Máy tính xách tay Dell I7 cho GĐ ĐH","loaitaisan":"CCDC","nguoisd":"Nguyễn Văn Thứ","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP039","tentaisan":"Máy tính xách tay Dell Inspiron cho Phòng dự án (Mr Phương)","loaitaisan":"CCDC","nguoisd":"Nguyễn Ngọc Phương","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP040","tentaisan":"Bàn làm việc KTT, PPDA","loaitaisan":"CCDC","nguoisd":"KTT, PPDA","phongban":"VPCT","donvi":"Chiếc","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Chiếc, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP041","tentaisan":"Tủ tài liệu sắt phòng dự án","loaitaisan":"CCDC","nguoisd":"Phòng Dự án","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP042","tentaisan":"Tủ trà Phòng KT và Phòng họp","loaitaisan":"CCDC","nguoisd":"Phòng KT & Phòng họp","phongban":"VPCT","donvi":"Chiếc","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Chiếc, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP043","tentaisan":"Tủ tài liệu gỗ 4 cánh (KT: 1400*350*1000mm)","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP044","tentaisan":"Ghế ngồi KTT","loaitaisan":"CCDC","nguoisd":"Lê Thị Cậy","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP045","tentaisan":"Máy in HP phòng dự án","loaitaisan":"CCDC","nguoisd":"Phòng Dự án","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP046","tentaisan":"Bàn ghế tiếp khách (bàn tròn + 4 ghế) phòng HCKT","loaitaisan":"CCDC","nguoisd":"Phòng HCKT","phongban":"VPCT","donvi":"Bộ","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Bộ, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP047","tentaisan":"Vách ngăn bàn làm việc phòng dự án","loaitaisan":"CCDC","nguoisd":"Phòng Dự án","phongban":"VPCT","donvi":"Bộ","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Bộ, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP048","tentaisan":"Latop cá nhân dùng cho Mr Quang phòng Dự án","loaitaisan":"CCDC","nguoisd":"Phan Văn Quang","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP049","tentaisan":"Tivi dùng tại phòng họp văn phòng","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP050","tentaisan":"Bộ máy tính bàn dùng cho phòng kế toán (Cậy)","loaitaisan":"CCDC","nguoisd":"Lê Thị Cậy","phongban":"VPCT","donvi":"Bộ","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Bộ, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP051","tentaisan":"Hộc tủ tài liệu","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP052","tentaisan":"Quạt cây dùng tại Văn phòng","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP053","tentaisan":"Bộ bàn ghế, hộc tài liệu tại phòng Dự án (Mr Dương)","loaitaisan":"CCDC","nguoisd":"Lưu Tuấn Dương","phongban":"VPCT","donvi":"Bộ","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Bộ, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP054","tentaisan":"Máy tính xách tay Lenovo dùng cho phòng Dự Án","loaitaisan":"CCDC","nguoisd":"Phòng Dự án","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP055","tentaisan":"Cây nước nóng lạnh dùng tại phòng Dự án","loaitaisan":"CCDC","nguoisd":"Phòng Dự án","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP056","tentaisan":"Bộ bàn ghế tiếp khách (bàn tròn + 4 ghế) tại phòng Dự án","loaitaisan":"CCDC","nguoisd":"Phòng Dự án","phongban":"VPCT","donvi":"Bộ","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Bộ, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP057","tentaisan":"Bàn làm việc","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP058","tentaisan":"Lò vi sóng dùng tại Văn phòng","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP059","tentaisan":"Bộ máy tính bàn cho phòng kế toán (hà)","loaitaisan":"CCDC","nguoisd":"Hoàng Thu Hà","phongban":"VPCT","donvi":"Bộ","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Bộ, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP060","tentaisan":"Bàn làm việc","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP061","tentaisan":"Hộc tài liệu","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP062","tentaisan":"Tủ tài liệu cây xanh phòng họp","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP063","tentaisan":"Ghế xoay văn phòng","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Cái, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP064","tentaisan":"Bộ máy tính để bàn dùng cho văn phòng (Thủy)","loaitaisan":"CCDC","nguoisd":"Nguyễn Thị Thủy","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP065","tentaisan":"Biển HNT tầng 5 văn phòng","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP066","tentaisan":"Đồng hồ treo tường phòng KTHC","loaitaisan":"CCDC","nguoisd":"Phòng KTHC","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP067","tentaisan":"Ấm siêu tốc phòng KTHC","loaitaisan":"CCDC","nguoisd":"Phòng KTHC","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP068","tentaisan":"Đồng hồ treo tường phòng họp","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP069","tentaisan":"Phích đun nước phòng họp","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Chiếc, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP070","tentaisan":"Ghế gấp xanh phòng họp","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Chiếc","soluongso":"2","soluongkk":"2","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 2, Kiểm kê 2 Chiếc, Tốt 2, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP071","tentaisan":"BIển chữ HNT và kệ biển phòng họp","loaitaisan":"CCDC","nguoisd":"Phòng họp VPCT","phongban":"VPCT","donvi":"Bộ","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Bộ, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP072","tentaisan":"Rèm cửa phòng kế toán","loaitaisan":"CCDC","nguoisd":"Phòng Kế toán","phongban":"VPCT","donvi":"Bộ","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Bộ, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP073","tentaisan":"Rèm cửa phòng dự án","loaitaisan":"CCDC","nguoisd":"Phòng Dự án","phongban":"VPCT","donvi":"Bộ","soluongso":"4","soluongkk":"4","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 4, Kiểm kê 4 Bộ, Tốt 4, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP077","tentaisan":"Biển quảng cáo tầng 2 văn phòng công ty","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"CCDCVP078","tentaisan":"Giá sắt để bình nước văn phòng công ty","loaitaisan":"CCDC","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."},
+  {"matscode":"TSCDVP001","tentaisan":"xe ô tô Xpander 7 chỗ của cty CP ô tô HN BKS 30K 975.33","loaitaisan":"TSCĐ","nguoisd":"Dùng chung VPCT","phongban":"VPCT","donvi":"Cái","soluongso":"1","soluongkk":"1","ngaybangiao":"","tinhtrang":"Đang sử dụng","nhansudanghi":"Không","dathuhoi":"","ngaythuhoi":"","ghichu":"Kiểm kê 08/12/2026 tại VP 127 Phạm Văn Đồng (HNT-028): Sổ KT 1, Kiểm kê 1 Cái, Tốt 1, Hỏng 0, Chênh lệch 0, Kiến nghị: Không."}
+];
+const PRELOADED_G6_NEW_Q4_2026 = [
+  {
+    phanloaips: "Phát sinh mua mới",
+    matscode: "CCDC-MOI-001",
+    tentaisan: "Bảng trắng có chân KT: 120cm X 150cm",
+    loaitaisan: "CCDC",
+    nguoisd: "Dùng chung VPCT",
+    phongban: "VPCT",
+    donvi: "Cái",
+    soluongso: "0",
+    soluongkk: "1",
+    giatri: "1850000",
+    ngaybangiao: "",
+    tinhtrang: "Đang sử dụng",
+    nhansudanghi: "Không",
+    dathuhoi: "",
+    ngaythuhoi: "",
+    ghichu: "Phát sinh mua mới theo Đề nghị LGTHNT-06 ngày 30/11/2026 (1.850.000đ trước thuế). Cần kiểm tra hóa đơn, biên bản bàn giao và cấp mã bổ sung vào sổ kiểm kê CCDC.",
+  },
+];
+async function seedPreloadedAssetsIfNeeded(qid) {
+  if (!qid || localStorage.getItem("hcns_preloaded_g6_vp_q4_2026_v3")) return;
+  const allChk = { "0": true, "1": true, "2": true, "3": true, "4": true };
+  const existing = await dbGetAllByIndex("samples", "quarterId", qid);
+  const existingG6 = existing.filter((s) => s.groupId === "g6");
+  const now = new Date().toISOString();
+  if (!existingG6.length) {
+    const items = PRELOADED_G6_VP_Q4_2026.map((data, i) => ({
+      id: uid("smp"),
+      quarterId: qid,
+      groupId: "g6",
+      data: Object.assign({ phanloaips: "Hiện đang có (Kiểm kê)", giatri: "" }, data),
+      checklist: Object.assign({}, allChk),
+      evidence: {
+        name: "Biên bản kiểm kê TSCĐ, CCDC Văn phòng 127 Phạm Văn Đồng (08/12/2026)",
+        code: "HNT-028",
+        path: "",
+        note: "Đoàn kiểm kê: Lê Thị Cậy (KTT), Hoàng Thu Hà (KTTH), Ma Thị Hằng (CVNS), Nguyễn Thị Thu Hương (NV KSNB). 78 mã tài sản/CCDC khớp 100% sổ kế toán, chất lượng tốt, không chênh lệch.",
+      },
+      note: "Đã kiểm kê thực tế 100% ngày 08/12/2026 — Đạt.",
+      result: "Đạt",
+      risk: "",
+      inSample: true,
+      createdAt: new Date(Date.parse(now) + i).toISOString(),
+    }));
+    if (items.length) await dbPutMany("samples", items);
+  } else {
+    const preCodes = new Set(PRELOADED_G6_VP_Q4_2026.map((x) => x.matscode));
+    const toUpdate = existingG6.filter((s) => s.data && preCodes.has(s.data.matscode));
+    toUpdate.forEach((s) => {
+      s.data.phanloaips = s.data.phanloaips || "Hiện đang có (Kiểm kê)";
+      s.inSample = true;
+      s.result = "Đạt";
+      s.checklist = Object.assign({}, allChk, s.checklist || {});
+      if (!s.note) s.note = "Đã kiểm kê thực tế 100% ngày 08/12/2026 — Đạt.";
+    });
+    if (toUpdate.length) await dbPutMany("samples", toUpdate);
+  }
+  const hasNewCode = new Set(existingG6.map((s) => (s.data || {}).matscode));
+  const newItems = PRELOADED_G6_NEW_Q4_2026.filter((d) => !hasNewCode.has(d.matscode)).map((data, i) => ({
+    id: uid("smp"),
+    quarterId: qid,
+    groupId: "g6",
+    data,
+    checklist: {},
+    evidence: {
+      name: "Đề nghị cấp vật tư - thiết bị - công cụ ngày 30/11/2026",
+      code: "LGTHNT - 06",
+      path: "",
+      note: "Mặt hàng TT 24 trên Đề nghị ngày 30/11/2026 — Bảng trắng có chân KT 120x150cm, đơn giá 1.850.000đ.",
+    },
+    note: "Phát sinh mua mới Q4/2026 — cần kiểm tra biên bản bàn giao và nhập sổ CCDC.",
+    result: "Chưa kiểm",
+    risk: "",
+    inSample: true,
+    createdAt: new Date(Date.parse(now) + 100 + i).toISOString(),
+  }));
+  if (newItems.length) await dbPutMany("samples", newItems);
+  const pops = await dbGetAllByIndex("populations", "quarterId", qid);
+  const g6Pop = pops.find((p) => p.groupId === "g6");
+  if (g6Pop) {
+    const totalCount = PRELOADED_G6_VP_Q4_2026.length + PRELOADED_G6_NEW_Q4_2026.length;
+    g6Pop.totalCases = String(totalCount);
+    g6Pop.expectedSamples = totalCount;
+    g6Pop.samplingMethod = "Kiểm tra 100%";
+    g6Pop.samplingReason = "Kiểm kê thực tế 100% TS/CCDC hiện có (78 mã, HNT-028 ngày 08/12/2026) + 100% phát sinh mua mới Q4 (1 mã)";
+    await dbPut("populations", g6Pop);
+  }
+  localStorage.setItem("hcns_preloaded_g6_vp_q4_2026", "1");
+  localStorage.setItem("hcns_preloaded_g6_vp_q4_2026_v2", "1");
+  localStorage.setItem("hcns_preloaded_g6_vp_q4_2026_v3", "1");
+}
+
+// Dữ liệu Phúc lợi Q4/2026 (PC02219, PC02228, PC02270, HĐKT 101/Lịch Tết 2027) -> Nhóm g8 (Phúc lợi)
+const PRELOADED_G8_Q4_2026 = [
+  // 1. Thưởng ngày Phụ nữ Việt Nam 20/10/2026 (PC02228 ngày 12/10/2026 — tổng phiếu chi 12.500.000đ)
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Nguyễn Thị Thu Hương",
+      manv: "",
+      phongban: "Ban Kiểm soát",
+      noidung: "Thưởng lễ 20/10/2026 — CBNV nữ chính thức (vào 01/06/2026). Đã ký nhận tiền mặt (ký: Hg). Lưu ý: DS trang 9 ghi nhầm chức danh 'NV CSKH' (thực tế KSNB) và tiêu đề DS ghi nhầm năm '20/10/2025'.",
+      mucchi: "1000000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS ký nhận 20/10",
+    },
+    evidence: {
+      name: "Phiếu chi PC02228 & DS thưởng 20/10 (trang 8-9)",
+      code: "PC02228",
+      path: "",
+      note: "CTHĐQT Nguyễn Ngọc Hải, KTT Lê Thị Cậy, Thủ quỹ Đỗ Khánh Vân, Người lập Hoàng Thu Hà ký duyệt. Tiêu đề DS ghi nhầm 20/10/2025; chức danh ghi nhầm NV CSKH.",
+    },
+    note: "Đã ký nhận. Sai sót hình thức: tiêu đề DS ghi nhầm 20/10/2025, chức danh ghi nhầm NV CSKH.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Phạm Thị Bích Ngân",
+      manv: "",
+      phongban: "Phòng Dự án",
+      noidung: "Thưởng lễ 20/10/2026 — NV CSKH (vào 19/12/2023). Đã ký nhận tiền mặt trên DS.",
+      mucchi: "1000000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS ký nhận 20/10",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Đã ký nhận." },
+    note: "Đã ký nhận trên danh sách.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Ngô Thị Thu Trang",
+      manv: "",
+      phongban: "TT Nguyên Khê",
+      noidung: "Thưởng lễ 20/10/2026 — NV Sale (vào 21/07/2025). Chi chuyển khoản (CK), chưa có UNC đính kèm trong bản scan.",
+      mucchi: "1000000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS thưởng 20/10 (CK)",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Hình thức: CK (chưa đính kèm UNC trong bản scan)." },
+    note: "Ghi chú CK trên DS, cần đối chiếu UNC ngân hàng.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Trần Thị Thùy Trang",
+      manv: "",
+      phongban: "TT Thanh Oai",
+      noidung: "Thưởng lễ 20/10/2026 — NV Sale / Thử việc QLK (vào 05/10/2026). Mức thử việc 500.000đ, chi chuyển khoản (CK).",
+      mucchi: "500000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS thưởng 20/10 (CK)",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Thử việc QLK (vào 05/10/2026) — mức 500.000đ, CK." },
+    note: "Mức 500.000đ (thử việc), ghi chú CK.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Lê Thị Cậy",
+      manv: "",
+      phongban: "Kế toán - Hành chính",
+      noidung: "Thưởng lễ 20/10/2026 — KT trưởng (vào 08/11/2021). Chi chuyển khoản (CK).",
+      mucchi: "1000000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS thưởng 20/10 (CK)",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Hình thức: CK." },
+    note: "Ghi chú CK trên DS.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Đỗ Khánh Vân",
+      manv: "",
+      phongban: "Kế toán - Hành chính",
+      noidung: "Thưởng lễ 20/10/2026 — NV HC (vào 02/04/2021). Đã ký nhận tiền mặt trên DS.",
+      mucchi: "1000000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS ký nhận 20/10",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Đã ký nhận." },
+    note: "Đã ký nhận trên danh sách.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Hoàng Thu Hà",
+      manv: "",
+      phongban: "Kế toán - Hành chính",
+      noidung: "Thưởng lễ 20/10/2026 — NVKTTH (vào 05/03/2026). Đã ký nhận tiền mặt trên DS.",
+      mucchi: "1000000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS ký nhận 20/10",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Đã ký nhận." },
+    note: "Đã ký nhận trên danh sách.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Nguyễn Thị Thủy",
+      manv: "",
+      phongban: "Kế toán - Hành chính",
+      noidung: "Thưởng lễ 20/10/2026 — NVKTTH (vào 22/04/2026). Đã ký nhận tiền mặt trên DS.",
+      mucchi: "1000000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS ký nhận 20/10",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Đã ký nhận." },
+    note: "Đã ký nhận trên danh sách.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Ma Thị Hằng",
+      manv: "",
+      phongban: "Kế toán - Hành chính",
+      noidung: "Thưởng lễ 20/10/2026 — CVNS (vào 16/12/2024). Đã ký nhận tiền mặt trên DS.",
+      mucchi: "1000000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS ký nhận 20/10",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Đã ký nhận." },
+    note: "Đã ký nhận trên danh sách.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Nguyễn Thị Minh Hoa",
+      manv: "",
+      phongban: "Nhân viên vệ sinh (VP)",
+      noidung: "Thưởng lễ 20/10/2026 — NV vệ sinh VP. Mức 500.000đ, chi chuyển khoản (CK).",
+      mucchi: "500000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS thưởng 20/10 (CK)",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Hình thức: CK." },
+    note: "Ghi chú CK trên DS.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Nguyễn Thị Thục",
+      manv: "",
+      phongban: "Nhân viên vệ sinh (TTĐA)",
+      noidung: "Thưởng lễ 20/10/2026 — NV vệ sinh TTĐA. Mức 500.000đ, chuyển khoản vào TK c. Thục.",
+      mucchi: "500000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS thưởng 20/10 (TK c. Thục)",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Chuyển TK c. Thục." },
+    note: "Ghi chú chuyển TK c. Thục.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Nguyễn Thị Thái",
+      manv: "",
+      phongban: "Nhân viên vệ sinh (TTĐA)",
+      noidung: "Thưởng lễ 20/10/2026 — NV vệ sinh TTĐA. Mức 500.000đ, chuyển khoản nhờ qua TK c. Thục — cần xác nhận thực nhận.",
+      mucchi: "500000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS thưởng 20/10 (CK hộ TK c. Thục)",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Chi hộ qua TK c. Thục — cần kiểm tra xác nhận thực nhận." },
+    note: "Chuyển nhờ qua TK c. Thục — lưu ý xác nhận người thụ hưởng thực nhận.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Nguyễn Thị Kiến",
+      manv: "",
+      phongban: "Nhân viên vệ sinh (TTSS)",
+      noidung: "Thưởng lễ 20/10/2026 — NV vệ sinh TTSS. Mức 500.000đ, chuyển khoản nhờ qua TK Ng T Nga — cần xác nhận thực nhận.",
+      mucchi: "500000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS thưởng 20/10 (CK hộ TK Ng T Nga)",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Chi hộ qua TK Ng T Nga — cần kiểm tra xác nhận thực nhận." },
+    note: "Chuyển nhờ qua TK Ng T Nga — lưu ý xác nhận người thụ hưởng thực nhận.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "Nguyễn Thị Doan",
+      manv: "",
+      phongban: "Nhân viên vệ sinh (TTNK)",
+      noidung: "Thưởng lễ 20/10/2026 — NV vệ sinh TTNK. Mức 500.000đ, chi chuyển khoản (CK).",
+      mucchi: "500000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) & DS thưởng 20/10 (CK)",
+    },
+    evidence: { name: "Phiếu chi PC02228 & DS thưởng 20/10", code: "PC02228", path: "", note: "Hình thức: CK." },
+    note: "Ghi chú CK trên DS.",
+  },
+  {
+    data: {
+      loaiphucloi: "Thưởng Lễ/Tết",
+      nhanvien: "[CHÊNH LỆCH PC02228] Thiếu DS trang sau (dự kiến 3 NV vệ sinh)",
+      manv: "",
+      phongban: "Chưa có DS đính kèm",
+      noidung: "Phiếu chi PC02228 ngày 12/10/2026 chi 12.500.000đ nhưng DS trang 9 mới cộng được 11.000.000đ (14 người) -> chênh lệch thiếu DS 1.500.000đ (3 × 500.000đ). Đồng thời mục 'Người nhận tiền' trên PC02228 có chữ ký nhưng để trống họ tên.",
+      mucchi: "1500000",
+      ngaychi: "2026-10-12",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-12",
+      chungtu: "PC02228 (12/10/2026) — Phần DS trang sau (1.500.000đ)",
+    },
+    evidence: {
+      name: "Phiếu chi PC02228 (trang 8) & DS trang 9",
+      code: "PC02228",
+      path: "",
+      note: "Cần yêu cầu HCNS/Kế toán bổ sung trang danh sách còn thiếu (1.500.000đ) và UNC/chữ ký nhận tương ứng.",
+    },
+    note: "PHÁT HIỆN KSNB: Lệch 1.500.000đ giữa Phiếu chi PC02228 (12,5tr) và DS trang 9 (11,0tr). Cần bổ sung trang DS tiếp theo.",
+  },
+  // 2. Quà sinh nhật CBNV T10/2026 (PC02219 ngày 05/10/2026 — tổng quà SN 900.000đ trong PC 2.720.125đ)
+  {
+    data: {
+      loaiphucloi: "Sinh nhật/quà tặng",
+      nhanvien: "Nguyễn Văn Mong",
+      manv: "",
+      phongban: "TT Thanh Oai",
+      noidung: "Quà sinh nhật CBNV T10/2026 — QLK TTTO (SN 11/10/1978). Đã có UNC BIDV 05/10/2026 (11:12:29) Đỗ Khánh Vân chuyển 300.000đ vào TK 109871253814 (VietinBank).",
+      mucchi: "300000",
+      ngaychi: "2026-10-05",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-05",
+      chungtu: "PC02219 (05/10/2026) & UNC BIDV 05/10/2026",
+    },
+    evidence: {
+      name: "PC02219 & UNC BIDV 05/10/2026 (trang 1, 2, 6)",
+      code: "PC02219",
+      path: "",
+      note: "UNC BIDV 05/10/2026 11:12:29 — TK 109871253814 VietinBank — 300.000đ.",
+    },
+    note: "Đủ chứng từ phiếu chi + UNC chuyển khoản.",
+  },
+  {
+    data: {
+      loaiphucloi: "Sinh nhật/quà tặng",
+      nhanvien: "Phạm Ngọc Thạch",
+      manv: "",
+      phongban: "Phòng Dự án",
+      noidung: "Quà sinh nhật CBNV T10/2026 — NV Sale P.DA (SN 19/10; bảng kê ghi nhầm năm sinh 19/10/2026). Có UNC BIDV 13/10/2026 (11:28:41) chuyển 300.000đ vào TK 888896979 (VIB).",
+      mucchi: "300000",
+      ngaychi: "2026-10-13",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-05",
+      chungtu: "PC02219 (05/10/2026) & UNC BIDV 13/10/2026",
+    },
+    evidence: {
+      name: "PC02219 & UNC BIDV 13/10/2026 (trang 1, 2, 7)",
+      code: "PC02219",
+      path: "",
+      note: "UNC BIDV 13/10/2026 11:28:41 — TK 888896979 VIB — 300.000đ. Sai sót nhỏ: năm sinh trên bảng kê ghi 2026.",
+    },
+    note: "Đủ phiếu chi + UNC; bảng kê ghi nhầm năm sinh 19/10/2026.",
+  },
+  {
+    data: {
+      loaiphucloi: "Sinh nhật/quà tặng",
+      nhanvien: "Lê Văn Thứ",
+      manv: "",
+      phongban: "TT Nguyên Khê",
+      noidung: "Quà sinh nhật CBNV T10/2026 — NV Lái xe nâng TTNK (SN 20/10; bảng kê ghi nhầm năm sinh 20/10/2026). CHƯA CÓ UNC chuyển khoản / ký nhận đính kèm trong bản scan.",
+      mucchi: "300000",
+      ngaychi: "2026-10-05",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-10-05",
+      chungtu: "PC02219 (05/10/2026) — Thiếu UNC/ký nhận",
+    },
+    evidence: {
+      name: "PC02219 & Bảng kê CP VP 02/10/2026 (trang 1, 2)",
+      code: "PC02219",
+      path: "",
+      note: "THIẾU UNC chuyển khoản hoặc chữ ký nhận của Lê Văn Thứ trong bản scan.",
+    },
+    note: "Cần bổ sung UNC chuyển khoản / ký nhận của Lê Văn Thứ (và sửa lỗi năm sinh 20/10/2026 trên bảng kê).",
+  },
+  // 3. Quà sinh nhật CBNV T11/2026 (PC02270 ngày 23/11/2026 — tổng quà SN 800.000đ trong PC 1.423.000đ)
+  {
+    data: {
+      loaiphucloi: "Sinh nhật/quà tặng",
+      nhanvien: "Lê Thị Cậy",
+      manv: "",
+      phongban: "Phòng Kế toán",
+      noidung: "Quà sinh nhật CBNV T11/2026 — Trưởng phòng Kế toán (SN 13/11/1989). Mức Trưởng phòng 500.000đ (trên bảng kê gộp chung dòng 800.000đ với Bùi Đăng Bình); chưa có UNC/ký nhận tách riêng trong bản scan.",
+      mucchi: "500000",
+      ngaychi: "2026-11-23",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-11-23",
+      chungtu: "PC02270 (23/11/2026) & Bảng kê CP VP 23/11",
+    },
+    evidence: {
+      name: "PC02270 & Bảng kê CP VP 23/11/2026 (trang 10-11)",
+      code: "PC02270",
+      path: "",
+      note: "Gộp chung dòng 800.000đ (Lê Thị Cậy + Bùi Đăng Bình); chưa có UNC/ký nhận đính kèm.",
+    },
+    note: "Cần đối chiếu quy chế mức quà SN Trưởng phòng (500k) và bổ sung chứng từ CK/ký nhận.",
+  },
+  {
+    data: {
+      loaiphucloi: "Sinh nhật/quà tặng",
+      nhanvien: "Bùi Đăng Bình",
+      manv: "",
+      phongban: "TT Đông Anh",
+      noidung: "Quà sinh nhật CBNV T11/2026 — QLK TTĐA (SN 20/11/2003). Mức 300.000đ (trên bảng kê gộp chung dòng 800.000đ với Lê Thị Cậy); chưa có UNC/ký nhận tách riêng trong bản scan.",
+      mucchi: "300000",
+      ngaychi: "2026-11-23",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT)",
+      ngayduyet: "2026-11-23",
+      chungtu: "PC02270 (23/11/2026) & Bảng kê CP VP 23/11",
+    },
+    evidence: {
+      name: "PC02270 & Bảng kê CP VP 23/11/2026 (trang 10-11)",
+      code: "PC02270",
+      path: "",
+      note: "Gộp chung dòng 800.000đ (Lê Thị Cậy + Bùi Đăng Bình); chưa có UNC/ký nhận đính kèm.",
+    },
+    note: "Cần bổ sung chứng từ CK/ký nhận quà sinh nhật.",
+  },
+  // 4. Quà Tết Dương lịch 2027 — Lịch Bloc cực đại (HĐKT 101 ngày 09/11/2026)
+  {
+    data: {
+      loaiphucloi: "Sinh nhật/quà tặng",
+      nhanvien: "Tập thể 51 CBNV (+ 20 cuốn dự phòng = 71 cuốn)",
+      manv: "",
+      phongban: "Toàn công ty",
+      noidung: "Quà Tết Dương lịch 2027 — Lịch Bloc siêu đại NHA-14 (KT 20×30), đơn giá 243.000đ/cuốn gồm VAT 8% (225.000đ trước thuế). Phân bổ CBNV 71 cuốn = 17.253.000đ trong tổng HĐKT 101 (175 cuốn = 42.525.000đ; gồm thêm 79 cuốn KH-Đối tác = 19.197.000đ và 25 cuốn Cổ đông = 6.075.000đ, đã trừ 6 cổ đông trùng DS CBNV). Đã tạm ứng 50% = 21.262.500đ (CK ngày 11/11/2026).",
+      mucchi: "17253000",
+      ngaychi: "2026-11-11",
+      nguoiduyet: "Nguyễn Ngọc Hải (CTHĐQT) & Nguyễn Văn Thứ (GĐĐH)",
+      ngayduyet: "2026-11-09",
+      chungtu: "Đề xuất LGTHNT-06 (02/11), HĐKT 101 (09/11), Phiếu xin TT (CK 11/11)",
+    },
+    evidence: {
+      name: "Đề xuất LGTHNT-06, HĐKT 101, Phiếu xin TT & DS phân bổ 175 cuốn (trang 12-22)",
+      code: "101/HĐKT",
+      path: "",
+      note: "NCC: Công ty TNHH MTV NXB Giao thông vận tải. Tổng HĐ 42.525.000đ (đã tạm ứng 50% = 21.262.500đ ngày 11/11/2026). Cần theo dõi BB nghiệm thu, hóa đơn VAT và DS ký nhận 51 CBNV + quản lý 20 cuốn dự phòng.",
+    },
+    note: "Đủ Đề xuất, HĐKT, DS phân bổ khớp 175 cuốn (51+20 CBNV, 79 KH, 25 CĐ) và đã trừ trùng 6 CĐ là CBNV. Theo dõi nghiệm thu, HĐ VAT & ký nhận.",
+  },
+];
+
+async function seedPreloadedWelfareIfNeeded(qid) {
+  if (!qid || localStorage.getItem("hcns_preloaded_g8_q4_2026_v2")) return;
+  const allChk = { "0": true, "1": true, "2": true, "3": true, "4": true, "5": true };
+  const existing = await dbGetAllByIndex("samples", "quarterId", qid);
+  // Dọn các bản ghi phúc lợi lỡ đẩy nhầm vào g4b (nếu trình duyệt đã chạy bản trước)
+  const wrongPrograms = new Set([
+    "Thưởng lễ 20/10/2026",
+    "Quà sinh nhật CBNV T10/2026",
+    "Quà sinh nhật CBNV T11/2026",
+    "Quà Tết Dương lịch 2027 - Lịch Bloc (CBNV)",
+  ]);
+  const wrongG4b = existing.filter((s) => s.groupId === "g4b" && s.data && wrongPrograms.has(s.data.chuongtrinhthuong));
+  for (const s of wrongG4b) await dbDelete("samples", s.id);
+  if (wrongG4b.length) {
+    const pops0 = await dbGetAllByIndex("populations", "quarterId", qid);
+    const g4bPop = pops0.find((p) => p.groupId === "g4b");
+    if (g4bPop && String(g4bPop.totalCases) === String(wrongG4b.length)) {
+      g4bPop.totalCases = "";
+      g4bPop.expectedSamples = 0;
+      g4bPop.samplingMethod = "";
+      g4bPop.samplingReason = "";
+      await dbPut("populations", g4bPop);
+    }
+    localStorage.removeItem("hcns_preloaded_g4b_q4_2026");
+  }
+  // Map mã nhân viên tự động từ danh sách lương/BHXH đã có
+  const empCodeMap = {};
+  (typeof PRELOADED_G4_T8_2026 !== "undefined" ? PRELOADED_G4_T8_2026 : []).forEach((e) => {
+    if (e.nhanvien && e.manv) empCodeMap[normKey(e.nhanvien)] = e.manv;
+  });
+  (typeof PRELOADED_G5A_Q4_2026 !== "undefined" ? PRELOADED_G5A_Q4_2026 : []).forEach((e) => {
+    if (e.nhanvien && e.manv && !empCodeMap[normKey(e.nhanvien)]) empCodeMap[normKey(e.nhanvien)] = e.manv;
+  });
+  const existingG8 = existing.filter((s) => s.groupId === "g8");
+  const now = new Date().toISOString();
+  if (!existingG8.length) {
+    const items = PRELOADED_G8_Q4_2026.map((rec, i) => {
+      const data = Object.assign({}, rec.data);
+      if (!data.manv && data.nhanvien && empCodeMap[normKey(data.nhanvien)]) {
+        data.manv = empCodeMap[normKey(data.nhanvien)];
+      }
+      return {
+        id: uid("smp"),
+        quarterId: qid,
+        groupId: "g8",
+        data,
+        checklist: Object.assign({}, allChk),
+        evidence: Object.assign({ name: "", code: "", path: "", note: "" }, rec.evidence || {}),
+        note: rec.note || "",
+        result: "Đạt",
+        risk: "",
+        inSample: true,
+        createdAt: new Date(Date.parse(now) + i).toISOString(),
+      };
+    });
+    if (items.length) await dbPutMany("samples", items);
+  } else {
+    existingG8.forEach((s) => {
+      s.inSample = true;
+      s.result = "Đạt";
+      s.checklist = Object.assign({}, allChk, s.checklist || {});
+      if (s.data && !s.data.chungtu) s.data.chungtu = "PC02228 (12/10/2026) — Phần DS trang sau (1.500.000đ)";
+    });
+    await dbPutMany("samples", existingG8);
+  }
+  const pops = await dbGetAllByIndex("populations", "quarterId", qid);
+  const g8Pop = pops.find((p) => p.groupId === "g8");
+  if (g8Pop) {
+    g8Pop.totalCases = String(Math.max(existingG8.length, PRELOADED_G8_Q4_2026.length));
+    g8Pop.expectedSamples = Math.max(existingG8.length, PRELOADED_G8_Q4_2026.length);
+    g8Pop.samplingMethod = "Kiểm tra 100%";
+    g8Pop.samplingReason = "Kiểm tra 100% các khoản phúc lợi phát sinh Q4/2026 (Thưởng 20/10, Quà SN T10-T11, Lịch Tết 2027)";
+    await dbPut("populations", g8Pop);
+  }
+  localStorage.setItem("hcns_preloaded_g8_q4_2026", "1");
+  localStorage.setItem("hcns_preloaded_g8_q4_2026_v2", "1");
+}
+
 async function init() {
   await openDatabase();
   await loadAllQuarters();
@@ -1940,6 +2654,9 @@ async function init() {
   if (STATE.currentQuarterId) {
     await ensureGroupDataForQuarter(STATE.currentQuarterId);
     await seedPreloadedPayrollIfNeeded(STATE.currentQuarterId);
+    await seedPreloadedBhxhIfNeeded(STATE.currentQuarterId);
+    await seedPreloadedAssetsIfNeeded(STATE.currentQuarterId);
+    await seedPreloadedWelfareIfNeeded(STATE.currentQuarterId);
   }
   await renderApp();
 }
@@ -2594,13 +3311,25 @@ function renderStepPopulation(body, ctx) {
   const cols = g.fields.filter((fd) => fd.col).slice(0, 4);
   const ruleMap = evaluateGroupRules(g.id, records);
   const flaggedCount = records.filter((r) => (ruleMap.get(r.id) || []).length > 0).length;
+  const isAssetGroup = g.id === "g6";
   let text = "";
   let onlyFlagged = false;
+  let assetCat = STATE.viewParams.assetCat || "all";
+  const getAssetCat = (r) => {
+    const d = r.data || {};
+    if (d.phanloaips) return d.phanloaips;
+    if (d.tinhtrang === "Hỏng" || d.tinhtrang === "Mất" || d.tinhtrang === "Đã thanh lý") return "Hỏng / Mất / Thanh lý";
+    if (d.nhansudanghi === "Có" || d.dathuhoi === "Có") return "Thu hồi / Điều chuyển";
+    return "Hiện đang có (Kiểm kê)";
+  };
   body.innerHTML =
-    '<div class="panel"><div class="panel-head"><div><h2>Danh sách phát sinh trong kỳ</h2>' +
-    "<p>Nhập toàn bộ các trường hợp phát sinh trong quý của nhóm này (nhanh nhất là nhập từ Excel). Ở bước sau bạn sẽ chọn mẫu kiểm tra từ danh sách này.</p></div>" +
+    '<div class="panel"><div class="panel-head"><div><h2>' + (isAssetGroup ? "Danh mục TS/CCDC & Phát sinh trong kỳ" : "Danh sách phát sinh trong kỳ") + '</h2>' +
+    "<p>" + (isAssetGroup
+      ? "Tách bạch giữa <b>Danh mục TS/CCDC hiện đang có</b> (theo biên bản kiểm kê) và <b>Phát sinh mua mới / Thu hồi / Hỏng - Thanh lý</b> trong kỳ để dễ rà soát và đánh giá."
+      : "Nhập toàn bộ các trường hợp phát sinh trong quý của nhóm này (nhanh nhất là nhập từ Excel). Ở bước sau bạn sẽ chọn mẫu kiểm tra từ danh sách này.") + "</p></div>" +
     '<div class="panel-actions"><button class="btn small ghost" id="dl-template">Tải mẫu Excel</button>' +
     '<button class="btn small" id="import-excel">Nhập từ Excel</button><input type="file" id="import-file" accept=".csv" style="display:none;">' +
+    (isAssetGroup ? '<button class="btn small" id="go-vpp-tracker">Mở bảng Theo dõi VPP →</button><button class="btn small" id="add-new-asset">+ Thêm mua mới</button>' : '') +
     '<button class="btn small primary" id="add-record">+ Thêm phát sinh</button></div></div>' +
     '<div id="pop-body"></div></div>' +
     '<div class="step-foot"><span></span><button class="btn primary" id="go-next">Tiếp theo: Chọn mẫu →</button></div>';
@@ -2613,30 +3342,100 @@ function renderStepPopulation(body, ctx) {
       const mn = popBody.querySelector("#mark-none"); if (mn) mn.onclick = () => markGroupNoActivity(ctx);
       return;
     }
+    let assetSummaryHtml = "";
+    if (isAssetGroup) {
+      const buckets = [
+        { key: "Hiện đang có (Kiểm kê)", label: "TS/CCDC hiện đang có", sub: "Theo biên bản kiểm kê" },
+        { key: "Phát sinh mua mới", label: "Phát sinh mua mới", sub: "Mua sắm bổ sung trong kỳ" },
+        { key: "Thu hồi / Điều chuyển", label: "Thu hồi / Điều chuyển", sub: "Nghỉ việc hoặc luân chuyển" },
+        { key: "Hỏng / Mất / Thanh lý", label: "Hỏng / Mất / Thanh lý", sub: "Biến động giảm tài sản" },
+      ];
+      assetSummaryHtml =
+        '<div class="kpi-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px;">' +
+        buckets.map((b) => {
+          const list = records.filter((r) => getAssetCat(r) === b.key);
+          const okCnt = list.filter((r) => r.result === "Đạt").length;
+          const pendingCnt = list.filter((r) => r.result === "Chưa kiểm").length;
+          const isOn = assetCat === b.key;
+          const valSum = list.reduce((s, r) => s + (Number((r.data || {}).giatri) || 0), 0);
+          return '<div class="card kpi asset-bucket" data-cat="' + escapeHtml(b.key) + '" style="cursor:pointer;' + (isOn ? 'border-color:var(--accent);box-shadow:0 0 0 2px rgba(37,99,235,0.12);' : '') + '">' +
+            '<div class="kpi-label">' + escapeHtml(b.label) + '</div>' +
+            '<div class="kpi-val">' + list.length + ' <span style="font-size:13px;font-weight:500;color:var(--ink-soft);">mã</span></div>' +
+            '<div class="kpi-sub">' + (list.length
+              ? (okCnt + '/' + list.length + ' Đạt' + (pendingCnt ? ' · ' + pendingCnt + ' chưa kiểm' : '') + (valSum ? ' · ' + valSum.toLocaleString("vi-VN") + 'đ' : ''))
+              : escapeHtml(b.sub)) + '</div></div>';
+        }).join("") +
+        '</div>' +
+        '<div class="chips chips-inline" style="margin-bottom:10px;">' +
+        [['all', 'Tất cả (' + records.length + ')'], ...buckets.map((b) => [b.key, b.label + ' (' + records.filter((r) => getAssetCat(r) === b.key).length + ')'])].map(([k, lbl]) =>
+          '<button type="button" class="chip ' + (assetCat === k ? 'on' : '') + '" data-acat="' + escapeHtml(k) + '">' + escapeHtml(lbl) + '</button>'
+        ).join("") +
+        '</div>';
+    }
     const shown = records.filter((r) => {
+      if (isAssetGroup && assetCat !== "all" && getAssetCat(r) !== assetCat) return false;
       if (onlyFlagged && !(ruleMap.get(r.id) || []).length) return false;
       if (text && !Object.values(r.data || {}).join(" ").toLowerCase().includes(text.toLowerCase())) return false;
       return true;
     });
     popBody.innerHTML =
+      assetSummaryHtml +
       '<div class="filter-bar"><input type="text" id="p-search" placeholder="Tìm trong danh sách..." value="' + escapeHtml(text) + '">' +
       '<button class="chip ' + (onlyFlagged ? "on" : "") + '" id="p-flagged" type="button">⚠ Có cảnh báo (' + flaggedCount + ')</button>' +
-      '<span class="muted" style="font-size:12.5px;">' + records.length + " dòng đã nhập</span><div style=\"flex:1;\"></div>" +
+      '<span class="muted" style="font-size:12.5px;">' + shown.length + "/" + records.length + " dòng</span><div style=\"flex:1;\"></div>" +
       '<label class="inline-field">Tổng phát sinh theo số liệu HCNS <input type="number" id="pop-manual" min="0" value="' + escapeHtml(pop.totalCases) + '"></label></div>' +
-      '<table class="data"><thead><tr>' + cols.map((c) => "<th>" + escapeHtml(c.label) + "</th>").join("") + "<th>Cảnh báo</th><th>Trong mẫu</th></tr></thead><tbody>" +
-      (shown.length ? shown.map((r) =>
-        '<tr data-id="' + r.id + '">' + cols.map((c) => "<td>" + escapeHtml(displayValue(c, (r.data || {})[c.key])) + "</td>").join("") +
-        "<td>" + renderRuleBadge(ruleMap.get(r.id)) + "</td>" +
-        "<td>" + (isPicked(r) ? '<span class="badge new">Đã chọn</span>' : '<span class="muted">—</span>') + "</td></tr>"
-      ).join("") : '<tr><td colspan="' + (cols.length + 2) + '"><div class="table-empty">Không có dòng nào khớp.</div></td></tr>') + "</tbody></table>";
+      '<table class="data"><thead><tr>' + (isAssetGroup ? '<th>Phân loại</th>' : '') + cols.map((c) => "<th>" + escapeHtml(c.label) + "</th>").join("") + (isAssetGroup ? '<th>Kết quả</th>' : '') + "<th>Cảnh báo</th><th>Trong mẫu</th></tr></thead><tbody>" +
+      (shown.length ? shown.map((r) => {
+        const cat = isAssetGroup ? getAssetCat(r) : "";
+        const catBadge = cat === "Phát sinh mua mới"
+          ? '<span class="badge new">Mua mới</span>'
+          : cat === "Thu hồi / Điều chuyển"
+            ? '<span class="badge warn">Thu hồi/ĐC</span>'
+            : cat === "Hỏng / Mất / Thanh lý"
+              ? '<span class="badge bad">Hỏng/TL</span>'
+              : '<span class="badge">Hiện có</span>';
+        return '<tr data-id="' + r.id + '">' +
+          (isAssetGroup ? '<td>' + catBadge + '</td>' : '') +
+          cols.map((c) => "<td>" + escapeHtml(displayValue(c, (r.data || {})[c.key])) + "</td>").join("") +
+          (isAssetGroup ? '<td>' + sampleResultBadge(r.result) + '</td>' : '') +
+          "<td>" + renderRuleBadge(ruleMap.get(r.id)) + "</td>" +
+          "<td>" + (isPicked(r) ? '<span class="badge new">Đã chọn</span>' : '<span class="muted">—</span>') + "</td></tr>";
+      }).join("") : '<tr><td colspan="' + (cols.length + (isAssetGroup ? 4 : 2)) + '"><div class="table-empty">Không có dòng nào khớp.</div></td></tr>') + "</tbody></table>";
     popBody.querySelector("#p-search").oninput = debounce((e) => { text = e.target.value; paint(); const s = popBody.querySelector("#p-search"); s.focus(); s.setSelectionRange(s.value.length, s.value.length); }, 200);
     popBody.querySelector("#p-flagged").onclick = () => { onlyFlagged = !onlyFlagged; paint(); };
     popBody.querySelector("#pop-manual").onchange = async (e) => { pop.totalCases = e.target.value; await dbPut("populations", pop); ctx.repaint(); };
+    popBody.querySelectorAll(".asset-bucket").forEach((card) => {
+      card.onclick = () => {
+        const k = card.getAttribute("data-cat");
+        assetCat = assetCat === k ? "all" : k;
+        STATE.viewParams.assetCat = assetCat;
+        paint();
+      };
+    });
+    popBody.querySelectorAll(".chip[data-acat]").forEach((btn) => {
+      btn.onclick = () => {
+        assetCat = btn.getAttribute("data-acat");
+        STATE.viewParams.assetCat = assetCat;
+        paint();
+      };
+    });
     popBody.querySelectorAll("tbody tr[data-id]").forEach((tr) => { tr.onclick = () => openRecordForm(g, q, tr.getAttribute("data-id"), () => renderApp()); });
   }
   paint();
 
   body.querySelector("#add-record").onclick = () => openRecordForm(g, q, null, () => renderApp());
+  const addNewAssetBtn = body.querySelector("#add-new-asset");
+  if (addNewAssetBtn) addNewAssetBtn.onclick = async () => {
+    await openRecordForm(g, q, null, () => renderApp());
+    const sel = document.getElementById("sf_phanloaips");
+    if (sel) sel.value = "Phát sinh mua mới";
+  };
+  const goVppBtn = body.querySelector("#go-vpp-tracker");
+  if (goVppBtn) goVppBtn.onclick = () => {
+    STATE.view = "vpp";
+    STATE.viewParams = {};
+    renderApp();
+  };
   body.querySelector("#dl-template").onclick = () => downloadSampleTemplate(g);
   body.querySelector("#import-excel").onclick = () => body.querySelector("#import-file").click();
   body.querySelector("#import-file").onchange = async (e) => {
@@ -3922,6 +4721,633 @@ async function renderSettingsView(content) {
     };
     saveSettings(cur);
     toast("Đã lưu cấu hình Rule");
+  };
+}
+
+/* ---------------------------------------------------------------------
+   Module Theo dõi Đề nghị mua VPP & Định mức sử dụng (LGTHNT - 06)
+--------------------------------------------------------------------- */
+const VPP_STORAGE_KEY = "hcns_vpp_tracker_v3";
+const VPP_CATEGORIES = ["VPP", "Vệ sinh & Tạp phẩm", "Vật tư kho & Bảo hộ", "CCDC"];
+const PRELOADED_VPP_REQUESTS = [
+  {
+    id: "vpp_req_2026_11_30",
+    code: "LGTHNT - 06",
+    date: "2026-11-30",
+    title: "Đề nghị cấp VPP & vật tư T11/2026",
+    category: "VPP cho VP Cty",
+    department: "HCNS",
+    requester: "Đỗ Khánh Vân",
+    approver: "GĐĐH Nguyễn Văn Thứ & CTHĐQT Nguyễn Ngọc Hải",
+    status: "Đã duyệt",
+    vatRate: 8,
+    discountRate: 0,
+    discountAmount: 0,
+    finalRounded: 14229000,
+    budget: 0,
+    note: "Lưu ý KSNB: Phiếu ghi hạng mục 'VPP cho VP Cty' (13.175.000đ trước thuế, VAT 8% = 1.054.000đ, tổng 14.229.000đ), nhưng thực tế chỉ 24,5% là VPP (3.230.000đ); phần còn lại là Vật tư kho & Bảo hộ (4.495.000đ — 34,1%), Vệ sinh & Tạp phẩm (3.600.000đ — 27,3%) và CCDC (1.850.000đ — 14,0%). STT phiếu gốc nhảy từ 6 sang 9 nhưng tổng tiền khớp 100%.",
+    items: [
+      { id: "vpp_01", stt: "1", nhom: "VPP", ten: "Giấy Double A4", donvi: "ram", khoiluong: 25, dongia: 90000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Dùng chung VP + 3 Trung tâm" },
+      { id: "vpp_02", stt: "2", nhom: "VPP", ten: "Bút bi TL-023 (TTNK + TTT.O 3tháng/1 hộp, TTĐA 2tháng/1 hộp)", donvi: "hộp", khoiluong: 3, dongia: 100000, bophan: "VP + 3TT", dinhmuc: "TTNK & TTT.O: 3 tháng/hộp; TTĐA: 2 tháng/hộp", cycleMonths: 2, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp_03", stt: "3", nhom: "VPP", ten: "Bút note (màu vàng) - 6tháng/1 hộp", donvi: "hộp", khoiluong: 1, dongia: 240000, bophan: "VP + 3TT", dinhmuc: "6 tháng/1 hộp", cycleMonths: 6, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp_04", stt: "4", nhom: "VPP", ten: "Bút dạ dầu (màu xanh) - 1tháng/1 hộp", donvi: "hộp", khoiluong: 1, dongia: 100000, bophan: "VP + 3TT", dinhmuc: "1 tháng/1 hộp", cycleMonths: 1, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp_05", stt: "5", nhom: "VPP", ten: "Bút dạ (3tháng/1 hộp)", donvi: "hộp", khoiluong: 2, dongia: 100000, bophan: "VP + 3TT", dinhmuc: "3 tháng/1 hộp", cycleMonths: 3, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp_06", stt: "6", nhom: "Vệ sinh & Tạp phẩm", ten: "Nước rửa tay loại rẻ can 5L", donvi: "can", khoiluong: 3, dongia: 365000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Hóa chất vệ sinh" },
+      { id: "vpp_09", stt: "9", nhom: "Vệ sinh & Tạp phẩm", ten: "Gift tẩy rửa bồn cầu", donvi: "chai", khoiluong: 15, dongia: 55000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Hóa chất vệ sinh (STT phiếu gốc nhảy 6→9)" },
+      { id: "vpp_10", stt: "10", nhom: "Vật tư kho & Bảo hộ", ten: "Băng dính trong 5cm (1 lốc 6 cuộn)", donvi: "lốc", khoiluong: 4, dongia: 210000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Vật tư đóng gói kho 3TT" },
+      { id: "vpp_11", stt: "11", nhom: "VPP", ten: "Băng dính 2 mặt 1.2cm", donvi: "cuộn", khoiluong: 10, dongia: 8000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp_12", stt: "12", nhom: "Vệ sinh & Tạp phẩm", ten: "Nước lau sàn can 5L", donvi: "can", khoiluong: 2, dongia: 145000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Hóa chất vệ sinh" },
+      { id: "vpp_13", stt: "13", nhom: "Vệ sinh & Tạp phẩm", ten: "Chổi lông gà (3tháng/2 cái)", donvi: "cái", khoiluong: 4, dongia: 75000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "3 tháng/2 cái", cycleMonths: 3, trangthai: "Đã duyệt", ghichu: "Dụng cụ vệ sinh" },
+      { id: "vpp_14", stt: "14", nhom: "Vật tư kho & Bảo hộ", ten: "Khẩu trang y tế", donvi: "hộp", khoiluong: 5, dongia: 55000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Bảo hộ / y tế 3TT" },
+      { id: "vpp_15", stt: "15", nhom: "Vật tư kho & Bảo hộ", ten: "Màng co", donvi: "cuộn", khoiluong: 18, dongia: 160000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Vật tư đóng gói vận hành kho 3TT" },
+      { id: "vpp_16", stt: "16", nhom: "Vật tư kho & Bảo hộ", ten: "Găng tay vải sợi", donvi: "đôi", khoiluong: 100, dongia: 5000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Bảo hộ lao động kho 3TT" },
+      { id: "vpp_17", stt: "17", nhom: "Vệ sinh & Tạp phẩm", ten: "Chổi tre quét sân", donvi: "cái", khoiluong: 4, dongia: 55000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Dụng cụ vệ sinh" },
+      { id: "vpp_18", stt: "18", nhom: "Vệ sinh & Tạp phẩm", ten: "Chổi chít quét trong kho", donvi: "cái", khoiluong: 2, dongia: 55000, bophan: "TTĐA + TTNK + TTT.O", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Dụng cụ vệ sinh" },
+      { id: "vpp_19", stt: "19", nhom: "Vệ sinh & Tạp phẩm", ten: "Túi bóng đen loại 10kg", donvi: "kg", khoiluong: 3, dongia: 60000, bophan: "VP", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Túi rác / vệ sinh VP" },
+      { id: "vpp_20", stt: "20", nhom: "VPP", ten: "Sâu lỗ chứng từ loại bằng sắt", donvi: "hộp", khoiluong: 2, dongia: 30000, bophan: "VP", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp_21", stt: "21", nhom: "Vệ sinh & Tạp phẩm", ten: "Giấy vệ sinh", donvi: "bịch", khoiluong: 3, dongia: 75000, bophan: "VP", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Tạp phẩm VP" },
+      { id: "vpp_22", stt: "22", nhom: "Vệ sinh & Tạp phẩm", ten: "Giấy ăn hộp water", donvi: "hộp", khoiluong: 3, dongia: 35000, bophan: "VP", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Tạp phẩm VP" },
+      { id: "vpp_23", stt: "23", nhom: "Vệ sinh & Tạp phẩm", ten: "Giấy ăn hàng không bịch 1kg", donvi: "bịch", khoiluong: 5, dongia: 50000, bophan: "VP", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "Tạp phẩm VP" },
+      { id: "vpp_24", stt: "24", nhom: "CCDC", ten: "Bảng trắng có chân KT: 120cm X 150cm", donvi: "cái", khoiluong: 1, dongia: 1850000, bophan: "VP", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "CCDC giá trị 1.850.000đ — đã đưa vào mục Phát sinh mua mới ở nhóm Tài sản (g6)" },
+    ],
+  },
+  {
+    id: "vpp_req_2026_10_22",
+    code: "LGTHNT - 06",
+    date: "2026-10-22",
+    title: "Đề nghị cấp VPP T10/2026",
+    category: "VPP",
+    department: "HCNS",
+    requester: "Đỗ Khánh Vân",
+    approver: "GĐĐH Nguyễn Văn Thứ & CTHĐQT Nguyễn Ngọc Hải",
+    status: "Đã duyệt",
+    vatRate: 8,
+    discountRate: 9,
+    discountAmount: 406976,
+    finalRounded: 4110000,
+    budget: 0,
+    note: "100% là VPP (10 mặt hàng). Tổng trước thuế: 4.187.000đ; VAT 8%: 334.960đ; Thành tiền: 4.521.960đ; Chiết khấu 9%: -406.976đ; Tổng sau CK trên phiếu làm tròn còn 4.110.000đ (giảm làm tròn 4.984đ).",
+    items: [
+      { id: "vpp10_01", stt: "1", nhom: "VPP", ten: "Giấy Double A4", donvi: "ram", khoiluong: 30, dongia: 90000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "VP + TTNK + TTĐA + TT Thanh Oai" },
+      { id: "vpp10_02", stt: "2", nhom: "VPP", ten: "Túi bảo vệ tài liệu loại thường", donvi: "cái", khoiluong: 300, dongia: 600, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp10_03", stt: "3", nhom: "VPP", ten: "File còng Kokuyo 5cm", donvi: "cái", khoiluong: 5, dongia: 75000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp10_04", stt: "4", nhom: "VPP", ten: "Kẹp trình ký (Clip Board) deli", donvi: "cái", khoiluong: 2, dongia: 98000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp10_05", stt: "5", nhom: "VPP", ten: "Kẹp clip đen 51mm", donvi: "hộp", khoiluong: 5, dongia: 35000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp10_06", stt: "6", nhom: "VPP", ten: "Kẹp clip đen 32mm", donvi: "hộp", khoiluong: 5, dongia: 18000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp10_07", stt: "7", nhom: "VPP", ten: "Kẹp clip đen 29mm", donvi: "hộp", khoiluong: 5, dongia: 16000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp10_08", stt: "8", nhom: "VPP", ten: "Mực dấu", donvi: "hộp", khoiluong: 3, dongia: 65000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp10_09", stt: "9", nhom: "VPP", ten: "Giấy not vàng", donvi: "tệp", khoiluong: 12, dongia: 8000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+      { id: "vpp10_10", stt: "10", nhom: "VPP", ten: "Băng dính 2 mặt bản 1cm", donvi: "cuộn", khoiluong: 20, dongia: 5000, bophan: "VP + 3TT", dinhmuc: "", cycleMonths: 0, trangthai: "Đã duyệt", ghichu: "" },
+    ],
+  },
+];
+
+function loadVppRequests() {
+  try {
+    const raw = localStorage.getItem(VPP_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) return parsed;
+    }
+  } catch (e) {}
+  const initData = JSON.parse(JSON.stringify(PRELOADED_VPP_REQUESTS));
+  localStorage.setItem(VPP_STORAGE_KEY, JSON.stringify(initData));
+  return initData;
+}
+function saveVppRequests(list) {
+  localStorage.setItem(VPP_STORAGE_KEY, JSON.stringify(list));
+}
+function vppAddMonths(isoDate, months) {
+  if (!isoDate || !months) return "";
+  const p = isoDate.split("-").map(Number);
+  if (p.length !== 3) return "";
+  const d = new Date(p[0], p[1] - 1 + Number(months), p[2]);
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + mm + "-" + dd;
+}
+function fmtVND(n) {
+  return (Number(n) || 0).toLocaleString("vi-VN") + "đ";
+}
+function fmtShortVND(n) {
+  n = Number(n) || 0;
+  if (!n) return "—";
+  if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 1 : 2).replace(/\.?0+$/, "") + "tr";
+  if (n >= 1000) return Math.round(n / 1000) + "k";
+  return String(n);
+}
+function vppHeatStyle(val, maxVal) {
+  if (!val || !maxVal) return "background:#f8fafc;color:#94a3b8;";
+  const r = val / maxVal;
+  if (r <= 0.25) return "background:#fef9c3;color:#854d0e;";
+  if (r <= 0.50) return "background:#fed7aa;color:#9a3412;";
+  if (r <= 0.75) return "background:#fb923c;color:#ffffff;font-weight:600;";
+  return "background:#dc2626;color:#ffffff;font-weight:700;";
+}
+function buildVppHeatmapHtml(requests, hmPeriod, hmMode) {
+  const years = Array.from(new Set(requests.map((r) => (r.date || "").slice(0, 4)).filter(Boolean))).sort();
+  const year = STATE.viewParams.hmYear || years[years.length - 1] || "2026";
+  const cols = hmPeriod === "quarter"
+    ? [{ k: "Q1", lbl: "Q1" }, { k: "Q2", lbl: "Q2" }, { k: "Q3", lbl: "Q3" }, { k: "Q4", lbl: "Q4" }]
+    : Array.from({ length: 12 }, (_, i) => ({ k: String(i + 1).padStart(2, "0"), lbl: "T" + (i + 1) }));
+
+  const getColKey = (iso) => {
+    if (!iso || iso.slice(0, 4) !== year) return null;
+    const m = parseInt(iso.slice(5, 7), 10);
+    if (!m) return null;
+    return hmPeriod === "quarter" ? "Q" + (Math.floor((m - 1) / 3) + 1) : String(m).padStart(2, "0");
+  };
+
+  const rowsMap = new Map();
+  if (hmMode === "category") {
+    VPP_CATEGORIES.forEach((c) => rowsMap.set(c, { key: c, label: c, cells: {}, total: 0, qty: 0 }));
+    requests.forEach((r) => {
+      const ck = getColKey(r.date);
+      if (!ck) return;
+      r.items.forEach((it) => {
+        const rk = it.nhom || "VPP";
+        if (!rowsMap.has(rk)) rowsMap.set(rk, { key: rk, label: rk, cells: {}, total: 0, qty: 0 });
+        const row = rowsMap.get(rk);
+        const amt = (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0);
+        if (!row.cells[ck]) row.cells[ck] = { amt: 0, cnt: 0, qty: 0 };
+        row.cells[ck].amt += amt;
+        row.cells[ck].cnt += 1;
+        row.cells[ck].qty += (Number(it.khoiluong) || 0);
+        row.total += amt;
+      });
+    });
+  } else {
+    requests.forEach((r) => {
+      const ck = getColKey(r.date);
+      if (!ck) return;
+      r.items.filter((it) => (it.nhom || "VPP") === "VPP").forEach((it) => {
+        const rk = (it.ten || "").trim();
+        if (!rowsMap.has(rk)) rowsMap.set(rk, { key: rk, label: rk, donvi: it.donvi || "", cells: {}, total: 0, qty: 0 });
+        const row = rowsMap.get(rk);
+        const amt = (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0);
+        if (!row.cells[ck]) row.cells[ck] = { amt: 0, cnt: 0, qty: 0 };
+        row.cells[ck].amt += amt;
+        row.cells[ck].cnt += 1;
+        row.cells[ck].qty += (Number(it.khoiluong) || 0);
+        row.total += amt;
+        row.qty += (Number(it.khoiluong) || 0);
+      });
+    });
+  }
+
+  const rows = Array.from(rowsMap.values());
+  if (hmMode === "item") rows.sort((a, b) => b.total - a.total);
+  let maxCell = 0;
+  rows.forEach((row) => cols.forEach((c) => { if (row.cells[c.k] && row.cells[c.k].amt > maxCell) maxCell = row.cells[c.k].amt; }));
+
+  const colTotals = {};
+  cols.forEach((c) => { colTotals[c.k] = rows.reduce((s, row) => s + (row.cells[c.k] ? row.cells[c.k].amt : 0), 0); });
+  const grandTotal = rows.reduce((s, row) => s + row.total, 0);
+
+  return (
+    '<div class="card" style="margin-bottom:14px;">' +
+    '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+    '<div><div style="font-weight:600;font-size:14px;">Biểu đồ nhiệt theo dõi chi phí ' + (hmMode === "item" ? "từng mặt hàng VPP" : "theo phân loại nhóm") + ' — Năm ' + escapeHtml(year) + '</div>' +
+    '<div class="muted" style="font-size:12px;">Màu càng đậm = chi phí càng cao. Bấm vào dòng/ô để lọc nhanh bảng chi tiết bên dưới.</div></div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+    '<div class="chips chips-inline">' +
+    '<button type="button" class="chip ' + (hmPeriod === "month" ? "on" : "") + '" data-hmp="month">Theo Tháng</button>' +
+    '<button type="button" class="chip ' + (hmPeriod === "quarter" ? "on" : "") + '" data-hmp="quarter">Theo Quý</button>' +
+    '</div>' +
+    '<div class="chips chips-inline">' +
+    '<button type="button" class="chip ' + (hmMode === "category" ? "on" : "") + '" data-hmm="category">Theo Nhóm</button>' +
+    '<button type="button" class="chip ' + (hmMode === "item" ? "on" : "") + '" data-hmm="item">Theo Mặt hàng VPP</button>' +
+    '</div>' +
+    '</div></div>' +
+    '<div style="overflow-x:auto;"><table class="data" style="font-size:12px;"><thead><tr>' +
+    '<th style="min-width:190px;">' + (hmMode === "item" ? "Mặt hàng VPP" : "Nhóm chi phí") + '</th>' +
+    cols.map((c) => '<th style="text-align:center;min-width:56px;">' + c.lbl + '</th>').join("") +
+    '<th style="text-align:right;min-width:92px;">Tổng năm</th>' +
+    '</tr></thead><tbody>' +
+    (rows.length ? rows.map((row) =>
+      '<tr class="vpp-hm-row" data-hkey="' + escapeHtml(row.key) + '" style="cursor:pointer;">' +
+      '<td style="font-weight:500;">' + escapeHtml(row.label) + (row.donvi ? ' <span class="muted">(' + escapeHtml(row.donvi) + ')</span>' : '') + '</td>' +
+      cols.map((c) => {
+        const cell = row.cells[c.k];
+        const amt = cell ? cell.amt : 0;
+        const title = cell
+          ? row.label + " (" + c.lbl + "/" + year + "): " + fmtVND(amt) + (hmMode === "item" ? " · SL: " + cell.qty + " " + (row.donvi || "") : " · " + cell.cnt + " dòng")
+          : row.label + " (" + c.lbl + "/" + year + "): Chưa phát sinh";
+        const inner = cell
+          ? '<div>' + fmtShortVND(amt) + '</div>' + (hmMode === "item" ? '<div style="font-size:10px;opacity:0.85;">' + cell.qty + ' ' + escapeHtml(row.donvi || "") + '</div>' : '<div style="font-size:10px;opacity:0.85;">' + cell.cnt + ' dòng</div>')
+          : '—';
+        return '<td title="' + escapeHtml(title) + '" style="text-align:center;padding:6px 4px;border-radius:4px;' + vppHeatStyle(amt, maxCell) + '">' + inner + '</td>';
+      }).join("") +
+      '<td style="text-align:right;font-weight:600;">' + fmtVND(row.total) + '</td>' +
+      '</tr>'
+    ).join("") : '<tr><td colspan="' + (cols.length + 2) + '"><div class="table-empty">Chưa có dữ liệu cho năm ' + escapeHtml(year) + '.</div></td></tr>') +
+    '</tbody><tfoot><tr>' +
+    '<td><b>Tổng cộng</b></td>' +
+    cols.map((c) => '<td style="text-align:center;font-weight:600;">' + fmtShortVND(colTotals[c.k]) + '</td>').join("") +
+    '<td style="text-align:right;font-weight:700;">' + fmtVND(grandTotal) + '</td>' +
+    '</tr></tfoot></table></div>' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11.5px;color:var(--ink-soft);">' +
+    '<span>Thang nhiệt:</span>' +
+    '<span style="padding:2px 8px;border-radius:4px;background:#f8fafc;border:1px solid #e2e8f0;color:#64748b;">0đ</span>' +
+    '<span style="padding:2px 8px;border-radius:4px;background:#fef9c3;color:#854d0e;">Thấp</span>' +
+    '<span style="padding:2px 8px;border-radius:4px;background:#fed7aa;color:#9a3412;">Trung bình</span>' +
+    '<span style="padding:2px 8px;border-radius:4px;background:#fb923c;color:#fff;">Cao</span>' +
+    '<span style="padding:2px 8px;border-radius:4px;background:#dc2626;color:#fff;">Rất cao</span>' +
+    '</div></div>'
+  );
+}
+
+async function renderVppTrackerView(content) {
+  const requests = loadVppRequests();
+  let curReqId = STATE.viewParams.reqId || "__all__";
+  if (curReqId !== "__all__" && !requests.some((r) => r.id === curReqId)) curReqId = "__all__";
+  const isAllMode = curReqId === "__all__";
+  const req = isAllMode ? null : requests.find((r) => r.id === curReqId);
+  let filterCat = STATE.viewParams.cat || "VPP";
+  let filterDept = STATE.viewParams.dept || "all";
+  let searchText = STATE.viewParams.q || "";
+  const hmPeriod = STATE.viewParams.hmPeriod || "month";
+  const hmMode = STATE.viewParams.hmMode || "category";
+
+  const flatItems = isAllMode
+    ? requests.flatMap((r) => r.items.map((it) => Object.assign({}, it, { _reqId: r.id, _reqDate: r.date, _reqTitle: r.title })))
+    : req.items.map((it) => Object.assign({}, it, { _reqId: req.id, _reqDate: req.date, _reqTitle: req.title }));
+
+  const catTotals = { VPP: 0, "Vệ sinh & Tạp phẩm": 0, "Vật tư kho & Bảo hộ": 0, CCDC: 0 };
+  const catCounts = { VPP: 0, "Vệ sinh & Tạp phẩm": 0, "Vật tư kho & Bảo hộ": 0, CCDC: 0 };
+  flatItems.forEach((it) => {
+    const c = it.nhom || "VPP";
+    const val = (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0);
+    catTotals[c] = (catTotals[c] || 0) + val;
+    catCounts[c] = (catCounts[c] || 0) + 1;
+  });
+
+  const subtotalAll = flatItems.reduce((s, it) => s + (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0), 0);
+  const vppSubtotal = catTotals["VPP"] || 0;
+  const vppItems = flatItems.filter((it) => (it.nhom || "VPP") === "VPP");
+  const vppDelivered = vppItems.filter((it) => it.trangthai === "Đã nhập/bàn giao").length;
+  const vppNormCount = vppItems.filter((it) => Number(it.cycleMonths) > 0).length;
+
+  const activeReqs = isAllMode ? requests : [req];
+  const totalVat = activeReqs.reduce((s, r) => {
+    const sub = r.items.reduce((a, it) => a + (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0), 0);
+    return s + Math.round(sub * (Number(r.vatRate) || 0) / 100);
+  }, 0);
+  const totalDiscount = activeReqs.reduce((s, r) => s + (Number(r.discountAmount) || 0), 0);
+  const totalPayable = activeReqs.reduce((s, r) => {
+    if (r.finalRounded) return s + Number(r.finalRounded);
+    const sub = r.items.reduce((a, it) => a + (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0), 0);
+    const vat = Math.round(sub * (Number(r.vatRate) || 0) / 100);
+    return s + sub + vat - (Number(r.discountAmount) || 0);
+  }, 0);
+  const budget = isAllMode ? requests.reduce((s, r) => s + (Number(r.budget) || 0), 0) : (Number(req.budget) || 0);
+  const vppWithVat = Math.round(vppSubtotal * 1.08);
+
+  const deptTotals = {};
+  flatItems.filter((it) => filterCat === "all" || (it.nhom || "VPP") === filterCat).forEach((it) => {
+    const k = it.bophan || "Khác";
+    deptTotals[k] = (deptTotals[k] || 0) + (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0);
+  });
+
+  const shown = flatItems.filter((it) => {
+    const c = it.nhom || "VPP";
+    if (filterCat !== "all" && c !== filterCat) return false;
+    if (filterDept === "__norm" && !(Number(it.cycleMonths) > 0)) return false;
+    if (filterDept === "__pending" && it.trangthai === "Đã nhập/bàn giao") return false;
+    if (filterDept !== "all" && filterDept !== "__norm" && filterDept !== "__pending" && (it.bophan || "Khác") !== filterDept) return false;
+    if (searchText) {
+      const hay = [it.stt, it.nhom, it.ten, it.bophan, it.dinhmuc, it.ghichu, it._reqDate].join(" ").toLowerCase();
+      if (!hay.includes(searchText.toLowerCase())) return false;
+    }
+    return true;
+  });
+
+  const budgetCard = budget > 0
+    ? (vppWithVat > budget
+        ? '<div class="kpi-val" style="color:var(--danger);">Vượt ' + fmtVND(vppWithVat - budget) + '</div><div class="kpi-sub">VPP gồm VAT 8% / NS ' + fmtVND(budget) + '</div>'
+        : '<div class="kpi-val" style="color:var(--ok);">' + Math.round(vppWithVat * 100 / budget) + '% NS</div><div class="kpi-sub">Còn ' + fmtVND(budget - vppWithVat) + ' / ' + fmtVND(budget) + '</div>')
+    : '<div class="kpi-val" style="font-size:18px;color:var(--ink-faint);">Chưa đặt NS</div><div class="kpi-sub">Chọn từng đợt để nhập ngân sách VPP</div>';
+
+  content.innerHTML =
+    '<div class="page-head"><div>' +
+    '<h1 class="page-title">Theo dõi Đề nghị mua VPP</h1>' +
+    '<p class="page-sub">Đã tách riêng nhóm <b>VPP</b> khỏi Vật dụng vệ sinh/kho & CCDC. Mặc định hiển thị riêng VPP để theo dõi chi phí và định mức.</p>' +
+    '</div><div class="page-actions">' +
+    '<button class="btn small ghost" id="vpp-export">Xuất CSV</button>' +
+    '<button class="btn small" id="vpp-new-req">+ Tạo đợt đề nghị mới</button>' +
+    (isAllMode ? '' : '<button class="btn small primary" id="vpp-add-item">+ Thêm mặt hàng</button>') +
+    '</div></div>' +
+
+    '<div class="card" style="margin-bottom:14px;">' +
+    '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">' +
+    '<div class="field" style="min-width:280px;flex:1;"><label>Đợt đề nghị</label><select id="vpp-req-sel">' +
+    '<option value="__all__" ' + (isAllMode ? "selected" : "") + '>Tổng hợp tất cả các đợt (' + requests.length + ' đợt — ' + catCounts.VPP + ' dòng VPP)</option>' +
+    requests.map((r) => {
+      const vc = r.items.filter((x) => (x.nhom || "VPP") === "VPP").length;
+      return '<option value="' + escapeHtml(r.id) + '" ' + (r.id === curReqId ? "selected" : "") + '>' + escapeHtml(formatDateVN(r.date) + " — " + r.title + " (" + vc + " VPP / " + r.items.length + " dòng)") + '</option>';
+    }).join("") +
+    '</select></div>' +
+    (isAllMode ? '' :
+      '<div class="field" style="width:180px;"><label>Ngân sách VPP đợt (VNĐ)</label><input type="number" id="vpp-budget" min="0" step="100000" value="' + (budget || "") + '" placeholder="VD: 5000000"></div>' +
+      '<div class="field" style="width:140px;"><label>Trạng thái phiếu</label><select id="vpp-req-status">' +
+      ["Chờ duyệt", "Đã duyệt", "Đang mua hàng", "Hoàn thành"].map((st) => '<option value="' + st + '" ' + (req.status === st ? "selected" : "") + '>' + st + '</option>').join("") +
+      '</select></div>') +
+    '</div>' +
+    (isAllMode
+      ? '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;color:var(--ink-soft);">' +
+        '<span><b>Gồm các đợt:</b> ' + requests.map((r) => formatDateVN(r.date)).join(", ") + '</span>' +
+        '<span><b>VPP:</b> ' + fmtVND(catTotals["VPP"]) + ' (' + catCounts["VPP"] + ' dòng)</span>' +
+        '<span><b>Vệ sinh & Tạp phẩm:</b> ' + fmtVND(catTotals["Vệ sinh & Tạp phẩm"]) + ' (' + catCounts["Vệ sinh & Tạp phẩm"] + ' dòng)</span>' +
+        '<span><b>Vật tư kho & Bảo hộ:</b> ' + fmtVND(catTotals["Vật tư kho & Bảo hộ"]) + ' (' + catCounts["Vật tư kho & Bảo hộ"] + ' dòng)</span>' +
+        '<span><b>CCDC:</b> ' + fmtVND(catTotals["CCDC"]) + ' (' + catCounts["CCDC"] + ' dòng)</span>' +
+        '</div>'
+      : '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:12.5px;color:var(--ink-soft);">' +
+        '<span><b>Mã BM:</b> ' + escapeHtml(req.code) + '</span>' +
+        '<span><b>Ngày lập:</b> ' + escapeHtml(formatDateVN(req.date)) + '</span>' +
+        '<span><b>Người đề nghị:</b> ' + escapeHtml(req.requester) + ' (' + escapeHtml(req.department) + ')</span>' +
+        '<span><b>Phê duyệt:</b> ' + escapeHtml(req.approver || "—") + '</span>' +
+        '</div>' +
+        (req.note ? '<div class="info-banner" style="margin-top:10px;margin-bottom:0;">' + escapeHtml(req.note) + '</div>' : '')) +
+    '</div>' +
+
+    '<div class="kpi-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px;">' +
+    '<div class="card kpi"><div class="kpi-label">Riêng VPP (trước thuế)</div><div class="kpi-val" style="color:var(--accent);">' + fmtVND(vppSubtotal) + '</div><div class="kpi-sub">' + catCounts.VPP + ' dòng VPP · ' + vppNormCount + ' mục có định mức</div></div>' +
+    '<div class="card kpi"><div class="kpi-label">Tổng phiếu gốc (sau VAT/CK)</div><div class="kpi-val">' + fmtVND(totalPayable) + '</div><div class="kpi-sub">Trước thuế: ' + fmtVND(subtotalAll) + ' · VAT: ' + fmtVND(totalVat) + (totalDiscount ? ' · CK: -' + fmtVND(totalDiscount) : '') + '</div></div>' +
+    '<div class="card kpi"><div class="kpi-label">Bàn giao VPP</div><div class="kpi-val">' + vppDelivered + '/' + vppItems.length + '</div><div class="kpi-sub">' + (vppDelivered === vppItems.length ? 'Đã nhận đủ 100% VPP' : 'Còn ' + (vppItems.length - vppDelivered) + ' mục VPP chưa nhận') + '</div></div>' +
+    '<div class="card kpi"><div class="kpi-label">Kiểm soát ngân sách VPP</div>' + budgetCard + '</div>' +
+    '</div>' +
+
+    buildVppHeatmapHtml(requests, hmPeriod, hmMode) +
+
+    '<div class="panel">' +
+    '<div class="filter-bar" style="margin-bottom:8px;">' +
+    '<div class="chips chips-inline">' +
+    [
+      ["VPP", "Chỉ VPP (" + catCounts.VPP + " · " + fmtVND(catTotals.VPP) + ")"],
+      ["Vệ sinh & Tạp phẩm", "Vệ sinh & Tạp phẩm (" + catCounts["Vệ sinh & Tạp phẩm"] + " · " + fmtVND(catTotals["Vệ sinh & Tạp phẩm"]) + ")"],
+      ["Vật tư kho & Bảo hộ", "Vật tư kho & Bảo hộ (" + catCounts["Vật tư kho & Bảo hộ"] + " · " + fmtVND(catTotals["Vật tư kho & Bảo hộ"]) + ")"],
+      ["CCDC", "CCDC (" + catCounts.CCDC + " · " + fmtVND(catTotals.CCDC) + ")"],
+      ["all", "Tất cả (" + flatItems.length + ")"],
+    ].map(([val, lbl]) =>
+      '<button type="button" class="chip ' + (filterCat === val ? 'on' : '') + '" data-cat="' + escapeHtml(val) + '">' + escapeHtml(lbl) + '</button>'
+    ).join("") +
+    '</div><div style="flex:1;"></div>' +
+    (isAllMode ? '' : '<button class="btn small ghost" id="vpp-mark-all-ok">Đánh dấu VPP đã bàn giao</button>') +
+    '</div>' +
+    '<div class="filter-bar" style="margin-bottom:10px;">' +
+    '<input type="text" id="vpp-search" placeholder="Tìm tên VPP, bộ phận, định mức..." value="' + escapeHtml(searchText) + '">' +
+    '<div class="chips chips-inline">' +
+    [['all', 'Mọi bộ phận'], ...Object.keys(deptTotals).map((k) => [k, k]), ['__norm', 'Có định mức'], ['__pending', 'Chưa bàn giao']].map(([val, lbl]) =>
+      '<button type="button" class="chip ' + (filterDept === val ? 'on' : '') + '" data-dept="' + escapeHtml(val) + '">' + escapeHtml(lbl) + '</button>'
+    ).join("") +
+    '</div></div>' +
+    '<div style="overflow-x:auto;"><table class="data"><thead><tr>' +
+    (isAllMode ? '<th>Ngày ĐN</th>' : '<th style="width:44px;">TT</th>') +
+    '<th>Phân loại</th><th>Vật tư - Thiết bị - Công cụ</th><th>ĐVT</th><th style="text-align:right;">SL</th><th style="text-align:right;">Đơn giá</th><th style="text-align:right;">Thành tiền</th><th>Bộ phận</th><th>Định mức / Kỳ mua lại</th><th>Trạng thái</th>' +
+    '</tr></thead><tbody>' +
+    (shown.length ? shown.map((it) => {
+      const lineTotal = (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0);
+      const nextDue = vppAddMonths(it._reqDate, it.cycleMonths);
+      const normHtml = it.dinhmuc
+        ? '<div style="font-size:12px;">' + escapeHtml(it.dinhmuc) + '</div>' + (nextDue ? '<div class="muted" style="font-size:11.5px;">Kỳ sau: ' + formatDateVN(nextDue) + '</div>' : '')
+        : '<span class="muted">—</span>';
+      const cat = it.nhom || "VPP";
+      const catBadge = cat === "VPP"
+        ? '<span class="badge ok">VPP</span>'
+        : cat === "CCDC"
+          ? '<span class="badge warn">CCDC</span>'
+          : cat === "Vật tư kho & Bảo hộ"
+            ? '<span class="badge new">Vật tư kho/BH</span>'
+            : '<span class="badge">Vệ sinh/Tạp phẩm</span>';
+      const stBadge = it.trangthai === "Đã nhập/bàn giao"
+        ? '<span class="badge ok">Đã bàn giao</span>'
+        : it.trangthai === "Cần kiểm tra"
+          ? '<span class="badge warn">Cần kiểm tra</span>'
+          : '<span class="badge new">' + escapeHtml(it.trangthai || "Đã duyệt") + '</span>';
+      return '<tr data-req="' + escapeHtml(it._reqId) + '" data-id="' + escapeHtml(it.id) + '" style="cursor:pointer;">' +
+        '<td>' + escapeHtml(isAllMode ? formatDateVN(it._reqDate) : it.stt) + '</td>' +
+        '<td>' + catBadge + '</td>' +
+        '<td><div><b>' + escapeHtml(it.ten) + '</b></div>' + (it.ghichu ? '<div class="muted" style="font-size:11.5px;">' + escapeHtml(it.ghichu) + '</div>' : '') + '</td>' +
+        '<td>' + escapeHtml(it.donvi) + '</td>' +
+        '<td style="text-align:right;">' + escapeHtml(it.khoiluong) + '</td>' +
+        '<td style="text-align:right;">' + (Number(it.dongia) || 0).toLocaleString("vi-VN") + '</td>' +
+        '<td style="text-align:right;"><b>' + lineTotal.toLocaleString("vi-VN") + '</b></td>' +
+        '<td>' + escapeHtml(it.bophan || "—") + '</td>' +
+        '<td>' + normHtml + '</td>' +
+        '<td>' + stBadge + '</td>' +
+        '</tr>';
+    }).join("") : '<tr><td colspan="10"><div class="table-empty">Không có mặt hàng nào khớp bộ lọc.</div></td></tr>') +
+    '</tbody><tfoot>' +
+    '<tr><td colspan="6" style="text-align:right;"><b>Tổng cộng trước thuế (' + shown.length + ' dòng đang hiển thị)</b></td><td style="text-align:right;"><b>' + shown.reduce((s, it) => s + (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0), 0).toLocaleString("vi-VN") + 'đ</b></td><td colspan="3"></td></tr>' +
+    '</tfoot></table></div></div>';
+
+  content.querySelector("#vpp-req-sel").onchange = (e) => {
+    STATE.viewParams.reqId = e.target.value;
+    STATE.viewParams.dept = "all";
+    renderVppTrackerView(content);
+  };
+  const budgetInp = content.querySelector("#vpp-budget");
+  if (budgetInp) budgetInp.onchange = (e) => {
+    req.budget = Number(e.target.value) || 0;
+    saveVppRequests(requests);
+    renderVppTrackerView(content);
+    toast("Đã cập nhật ngân sách VPP");
+  };
+  const statusSel = content.querySelector("#vpp-req-status");
+  if (statusSel) statusSel.onchange = (e) => {
+    req.status = e.target.value;
+    saveVppRequests(requests);
+    toast("Đã cập nhật trạng thái phiếu: " + req.status);
+  };
+  content.querySelector("#vpp-search").oninput = debounce((e) => {
+    STATE.viewParams.q = e.target.value;
+    renderVppTrackerView(content);
+    const inp = content.querySelector("#vpp-search");
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }, 200);
+  content.querySelectorAll(".chip[data-cat]").forEach((btn) => {
+    btn.onclick = () => {
+      STATE.viewParams.cat = btn.getAttribute("data-cat");
+      STATE.viewParams.dept = "all";
+      renderVppTrackerView(content);
+    };
+  });
+  content.querySelectorAll(".chip[data-hmp]").forEach((btn) => {
+    btn.onclick = () => {
+      STATE.viewParams.hmPeriod = btn.getAttribute("data-hmp");
+      renderVppTrackerView(content);
+    };
+  });
+  content.querySelectorAll(".chip[data-hmm]").forEach((btn) => {
+    btn.onclick = () => {
+      STATE.viewParams.hmMode = btn.getAttribute("data-hmm");
+      renderVppTrackerView(content);
+    };
+  });
+  content.querySelectorAll(".vpp-hm-row").forEach((tr) => {
+    tr.onclick = () => {
+      const k = tr.getAttribute("data-hkey");
+      if (hmMode === "category") {
+        STATE.viewParams.cat = k;
+        STATE.viewParams.q = "";
+      } else {
+        STATE.viewParams.cat = "VPP";
+        STATE.viewParams.q = k;
+      }
+      renderVppTrackerView(content);
+    };
+  });
+  content.querySelectorAll(".chip[data-dept]").forEach((btn) => {
+    btn.onclick = () => {
+      STATE.viewParams.dept = btn.getAttribute("data-dept");
+      renderVppTrackerView(content);
+    };
+  });
+  const markOkBtn = content.querySelector("#vpp-mark-all-ok");
+  if (markOkBtn) markOkBtn.onclick = () => {
+    req.items.forEach((it) => { if (filterCat === "all" || (it.nhom || "VPP") === filterCat) it.trangthai = "Đã nhập/bàn giao"; });
+    saveVppRequests(requests);
+    renderVppTrackerView(content);
+    toast("Đã đánh dấu các mục đang lọc là đã bàn giao");
+  };
+  content.querySelector("#vpp-export").onclick = () => {
+    const header = ["Ngày đề nghị", "TT", "Phân loại", "Vật tư - Thiết bị - Công cụ", "Đơn vị", "Khối lượng", "Đơn giá", "Thành tiền", "Bộ phận sử dụng", "Định mức", "Kỳ mua dự kiến tiếp theo", "Trạng thái", "Ghi chú"];
+    const rows = shown.map((it) => [
+      formatDateVN(it._reqDate), it.stt, it.nhom || "VPP", it.ten, it.donvi, it.khoiluong, it.dongia,
+      (Number(it.khoiluong) || 0) * (Number(it.dongia) || 0),
+      it.bophan, it.dinhmuc, formatDateVN(vppAddMonths(it._reqDate, it.cycleMonths)), it.trangthai, it.ghichu,
+    ]);
+    const csv = "\uFEFF" + [header, ...rows].map((r) => r.map((v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "theo-doi-vpp-" + (isAllMode ? "tong-hop" : req.date) + ".csv";
+    a.click();
+    toast("Đã xuất file CSV (" + shown.length + " dòng đang lọc)");
+  };
+  const addItemBtn = content.querySelector("#vpp-add-item");
+  if (addItemBtn) addItemBtn.onclick = () => openVppItemModal(requests, req, null, () => renderVppTrackerView(content));
+  content.querySelector("#vpp-new-req").onclick = () => openVppRequestModal(requests, (newId) => {
+    STATE.viewParams.reqId = newId;
+    STATE.viewParams.dept = "all";
+    renderVppTrackerView(content);
+  });
+  content.querySelectorAll("tbody tr[data-id]").forEach((tr) => {
+    tr.onclick = () => {
+      const targetReq = requests.find((r) => r.id === tr.getAttribute("data-req"));
+      const it = targetReq && targetReq.items.find((x) => x.id === tr.getAttribute("data-id"));
+      if (it) openVppItemModal(requests, targetReq, it, () => renderVppTrackerView(content));
+    };
+  });
+}
+
+function openVppItemModal(requests, req, item, onSaved) {
+  const isNew = !item;
+  const it = item || {
+    id: uid("vpp"),
+    stt: String(req.items.length + 1),
+    nhom: "VPP",
+    ten: "",
+    donvi: "cái",
+    khoiluong: 1,
+    dongia: 0,
+    bophan: "VP",
+    dinhmuc: "",
+    cycleMonths: 0,
+    trangthai: "Đã duyệt",
+    ghichu: "",
+  };
+  const html =
+    '<div class="modal-head"><h2>' + (isNew ? "Thêm mặt hàng VPP" : "Chi tiết mặt hàng VPP") + '</h2><button class="modal-close" id="mc">&times;</button></div>' +
+    '<div class="modal-body"><div class="form-grid">' +
+    field_text("vi_stt", "STT", it.stt, "text") +
+    field_select("vi_nhom", "Phân loại", VPP_CATEGORIES, it.nhom || "VPP") +
+    '<div class="field full"><label>Tên vật tư - thiết bị - công cụ *</label><input type="text" id="vi_ten" value="' + escapeHtml(it.ten) + '" required></div>' +
+    field_text("vi_donvi", "Đơn vị tính", it.donvi, "text") +
+    field_text("vi_kl", "Khối lượng", String(it.khoiluong), "number") +
+    field_text("vi_dg", "Đơn giá (VNĐ)", String(it.dongia), "number") +
+    field_text("vi_bp", "Bộ phận sử dụng", it.bophan, "text") +
+    field_select("vi_st", "Trạng thái", ["Đã duyệt", "Đã nhập/bàn giao", "Chờ giao", "Cần kiểm tra"], it.trangthai) +
+    field_text("vi_dm", "Ghi chú định mức (VD: 3 tháng/1 hộp)", it.dinhmuc, "text") +
+    field_text("vi_cyc", "Chu kỳ định mức (số tháng, 0 nếu không)", String(it.cycleMonths || 0), "number") +
+    '<div class="field full"><label>Ghi chú kiểm soát</label><textarea id="vi_gc">' + escapeHtml(it.ghichu || "") + '</textarea></div>' +
+    '</div></div>' +
+    '<div class="modal-foot">' +
+    (isNew ? '<span></span>' : '<button class="btn danger ghost" id="vi_del">Xóa dòng</button>') +
+    '<div style="display:flex;gap:8px;"><button class="btn ghost" id="vi_cancel">Hủy</button><button class="btn primary" id="vi_save">Lưu</button></div></div>';
+  const ov = openModal(html);
+  ov.querySelector("#mc").onclick = closeModal;
+  ov.querySelector("#vi_cancel").onclick = closeModal;
+  const delBtn = ov.querySelector("#vi_del");
+  if (delBtn) delBtn.onclick = () => {
+    req.items = req.items.filter((x) => x.id !== it.id);
+    saveVppRequests(requests);
+    closeModal();
+    toast("Đã xóa mặt hàng");
+    onSaved();
+  };
+  ov.querySelector("#vi_save").onclick = () => {
+    const ten = ov.querySelector("#vi_ten").value.trim();
+    if (!ten) { toast("Vui lòng nhập tên vật tư", true); return; }
+    it.stt = ov.querySelector("#vi_stt").value.trim() || String(req.items.length + 1);
+    it.nhom = ov.querySelector("#vi_nhom").value;
+    it.ten = ten;
+    it.donvi = ov.querySelector("#vi_donvi").value.trim();
+    it.khoiluong = Number(ov.querySelector("#vi_kl").value) || 0;
+    it.dongia = Number(ov.querySelector("#vi_dg").value) || 0;
+    it.bophan = ov.querySelector("#vi_bp").value.trim();
+    it.trangthai = ov.querySelector("#vi_st").value;
+    it.dinhmuc = ov.querySelector("#vi_dm").value.trim();
+    it.cycleMonths = Math.max(0, Number(ov.querySelector("#vi_cyc").value) || 0);
+    it.ghichu = ov.querySelector("#vi_gc").value.trim();
+    if (isNew) req.items.push(it);
+    saveVppRequests(requests);
+    closeModal();
+    toast("Đã lưu mặt hàng");
+    onSaved();
+  };
+}
+
+function openVppRequestModal(requests, onCreated) {
+  const html =
+    '<div class="modal-head"><h2>Tạo đợt đề nghị mua VPP mới</h2><button class="modal-close" id="mc">&times;</button></div>' +
+    '<div class="modal-body"><div class="form-grid">' +
+    field_text("vr_code", "Mã biểu mẫu", "LGTHNT - 06", "text") +
+    field_text("vr_date", "Ngày đề nghị", todayISO(), "date") +
+    '<div class="field full"><label>Tên đợt đề nghị *</label><input type="text" id="vr_title" placeholder="VD: Đề nghị cấp VPP tháng 12/2026" required></div>' +
+    field_text("vr_req", "Người lập đề nghị", "Đỗ Khánh Vân", "text") +
+    field_text("vr_dept", "Bộ phận đề nghị", "HCNS", "text") +
+    field_text("vr_vat", "Thuế suất VAT (%)", "8", "number") +
+    field_text("vr_budget", "Ngân sách dự kiến (VNĐ)", "", "number") +
+    '<div class="field full"><label>Ghi chú</label><textarea id="vr_note"></textarea></div>' +
+    '</div></div>' +
+    '<div class="modal-foot"><span></span><div style="display:flex;gap:8px;"><button class="btn ghost" id="vr_cancel">Hủy</button><button class="btn primary" id="vr_save">Tạo đợt mới</button></div></div>';
+  const ov = openModal(html);
+  ov.querySelector("#mc").onclick = closeModal;
+  ov.querySelector("#vr_cancel").onclick = closeModal;
+  ov.querySelector("#vr_save").onclick = () => {
+    const title = ov.querySelector("#vr_title").value.trim();
+    if (!title) { toast("Vui lòng nhập tên đợt đề nghị", true); return; }
+    const newReq = {
+      id: uid("vpp_req"),
+      code: ov.querySelector("#vr_code").value.trim() || "LGTHNT - 06",
+      date: ov.querySelector("#vr_date").value || todayISO(),
+      title,
+      category: "VPP cho VP Cty",
+      department: ov.querySelector("#vr_dept").value.trim() || "HCNS",
+      requester: ov.querySelector("#vr_req").value.trim(),
+      approver: "",
+      status: "Chờ duyệt",
+      vatRate: Number(ov.querySelector("#vr_vat").value) || 0,
+      budget: Number(ov.querySelector("#vr_budget").value) || 0,
+      note: ov.querySelector("#vr_note").value.trim(),
+      items: [],
+    };
+    requests.unshift(newReq);
+    saveVppRequests(requests);
+    closeModal();
+    toast("Đã tạo đợt đề nghị VPP mới");
+    onCreated(newReq.id);
   };
 }
 
